@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="application-name" content="Cloz" />
-  <title>Cloz. — Dressing & Styliste IA</title>
+  <meta name="application-name" content="Rak." />
+  <title>Rak. — Dressing, Moodboard & Styliste IA</title>
 
   <!-- Inline SVG Favicon & App Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23080A09'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%232D6A4F' stroke-width='12'/%3E%3Ctext x='256' y='345' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='290' fill='%23F7F9F8' letter-spacing='-12'%3EC%3Ctspan fill='%2340916C'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23080A09'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%232D6A4F' stroke-width='12'/%3E%3Ctext x='256' y='345' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='290' fill='%23F7F9F8' letter-spacing='-12'%3EC%3Ctspan fill='%2340916C'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23080A09'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%232D6A4F' stroke-width='14'/%3E%3Ctext x='256' y='348' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='285' fill='%23F7F9F8' letter-spacing='-10'%3ER%3Ctspan fill='%2340916C'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23080A09'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%232D6A4F' stroke-width='14'/%3E%3Ctext x='256' y='348' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='285' fill='%23F7F9F8' letter-spacing='-10'%3ER%3Ctspan fill='%2340916C'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
 
-  <!-- Fonts: High-contrast condensed serif for Cloz. + clean geometric sans -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -31,6 +31,7 @@
             surface: '#111513',
             card: '#161B18',
             borderline: '#232B26',
+            studio: '#F4F5F4',
             forest: {
               DEFAULT: '#1B4332',
               dark: '#122E22',
@@ -48,15 +49,13 @@
     };
   </script>
 
-  <!-- React 18 + Babel Standalone -->
+  <!-- React 18 + Babel -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     html, body {
       background-color: #080A09;
       color: #F7F9F8;
@@ -64,7 +63,7 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    .cloz-wordmark {
+    .rak-wordmark {
       font-family: 'Bodoni Moda', Georgia, serif;
       font-weight: 900;
       letter-spacing: -0.04em;
@@ -72,21 +71,16 @@
       transform: scaleX(0.84);
       transform-origin: left center;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    input[type="range"].cloz-slider {
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"].rak-slider {
       -webkit-appearance: none;
       appearance: none;
       background: #232B26;
       height: 6px;
       border-radius: 999px;
     }
-    input[type="range"].cloz-slider::-webkit-slider-thumb {
+    input[type="range"].rak-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 22px;
@@ -96,21 +90,27 @@
       border: 2px solid #F7F9F8;
       cursor: pointer;
     }
+    .cutout-shadow {
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+    }
+    .cutout-sticker-dark {
+      filter: drop-shadow(0 0 2px rgba(255,255,255,0.85)) drop-shadow(0 10px 16px rgba(0,0,0,0.55));
+    }
     .safe-pb {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
   </style>
 
-  <!-- Dynamic Web App Manifest for Android PWA Install -->
+  <!-- Dynamic Web App Manifest for Android PWA -->
   <script>
     (function() {
       const iconSvg = "data:image/svg+xml," + encodeURIComponent(
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='#080A09'/><rect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='#2D6A4F' stroke-width='14'/><text x='256' y='345' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='290' fill='#F7F9F8' letter-spacing='-12'>C<tspan fill='#40916C'>.</tspan></text></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='#080A09'/><rect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='#2D6A4F' stroke-width='14'/><text x='256' y='348' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='285' fill='#F7F9F8' letter-spacing='-10'>R<tspan fill='#40916C'>.</tspan></text></svg>"
       );
       const manifest = {
-        name: "Cloz — Dressing & Styliste IA",
-        short_name: "Cloz",
-        description: "Ton dressing intelligent, profil 360° et styliste IA unisexe.",
+        name: "Rak. — Dressing, Moodboard & Styliste IA",
+        short_name: "Rak.",
+        description: "Ton dressing studio, moodboards cut-out, profil 360° et styliste IA.",
         start_url: window.location.href,
         display: "standalone",
         background_color: "#080A09",
@@ -142,22 +142,24 @@
         user360: <><circle cx="12" cy="7" r="4" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 21a6.5 6.5 0 0 1 13 0" /><path strokeLinecap="round" strokeLinejoin="round" d="M2 12c0 2 2.5 3.5 6 4m14-4c0 2-2.5 3.5-6 4" /></>,
         sparkles: <path strokeLinecap="round" strokeLinejoin="round" d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />,
         layers: <><polygon strokeLinecap="round" strokeLinejoin="round" points="12 2 2 7 12 12 22 7 12 2" /><polyline strokeLinecap="round" strokeLinejoin="round" points="2 17 12 22 22 17" /><polyline strokeLinecap="round" strokeLinejoin="round" points="2 12 12 17 22 12" /></>,
+        grid: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>,
         bookmark: <path strokeLinecap="round" strokeLinejoin="round" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />,
         plus: <><line x1="12" y1="5" x2="12" y2="19" strokeLinecap="round" /><line x1="5" y1="12" x2="19" y2="12" strokeLinecap="round" /></>,
         settings: <><circle cx="12" cy="12" r="3" /><path strokeLinecap="round" strokeLinejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></>,
         x: <><line x1="18" y1="6" x2="6" y2="18" strokeLinecap="round" /><line x1="6" y1="6" x2="18" y2="18" strokeLinecap="round" /></>,
         rotate: <><path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path strokeLinecap="round" strokeLinejoin="round" d="M3 3v5h5" /></>,
         camera: <><path strokeLinecap="round" strokeLinejoin="round" d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></>,
+        image: <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline strokeLinecap="round" strokeLinejoin="round" points="21 15 16 10 5 21" /></>,
+        scissors: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" y1="4" x2="8.12" y2="15.88" strokeLinecap="round" /><line x1="14.47" y1="14.48" x2="20" y2="20" strokeLinecap="round" /><line x1="8.12" y1="8.12" x2="12" y2="12" strokeLinecap="round" /></>,
         trash: <><polyline strokeLinecap="round" strokeLinejoin="round" points="3 6 5 6 21 6" /><path strokeLinecap="round" strokeLinejoin="round" d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>,
         link: <><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline strokeLinecap="round" strokeLinejoin="round" points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" strokeLinecap="round" /></>,
         search: <><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" strokeLinecap="round" /></>,
-        check: <polyline strokeLinecap="round" strokeLinejoin="round" points="20 6 9 17 4 12" />,
-        key: <><path strokeLinecap="round" strokeLinejoin="round" d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4" /></>,
+        key: <path strokeLinecap="round" strokeLinejoin="round" d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4" />,
         download: <><path strokeLinecap="round" strokeLinejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline strokeLinecap="round" strokeLinejoin="round" points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" strokeLinecap="round" /></>,
         upload: <><path strokeLinecap="round" strokeLinejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline strokeLinecap="round" strokeLinejoin="round" points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" strokeLinecap="round" /></>,
         eye: <><path strokeLinecap="round" strokeLinejoin="round" d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>,
         shield: <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
-        edit: <path strokeLinecap="round" strokeLinejoin="round" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+        switchCam: <><path strokeLinecap="round" strokeLinejoin="round" d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" /><path strokeLinecap="round" strokeLinejoin="round" d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" /><circle cx="12" cy="12" r="3" /><path strokeLinecap="round" strokeLinejoin="round" d="m18 22-3-3 3-3" /><path strokeLinecap="round" strokeLinejoin="round" d="m6 2 3 3-3 3" /></>
       };
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
@@ -167,167 +169,135 @@
     };
 
     /* ==================== CONSTANTS & STARTER DATA ==================== */
-    const CATEGORIES = [
-      'Tout',
-      'Hauts',
-      'Bas',
-      'Manteaux & Vestes',
-      'Chaussures',
-      'Bijoux',
-      'Sacs & Accessoires'
-    ];
-
+    const CATEGORIES = ['Tout', 'Hauts', 'Bas', 'Manteaux & Vestes', 'Chaussures', 'Bijoux', 'Sacs & Accessoires'];
     const SEASONS_LIST = ['Hiver', 'Printemps', 'Été', 'Automne'];
 
-    const AESTHETIC_TAGS = [
-      'Minimaliste',
-      'Streetwear Chic',
-      'Quiet Luxury',
+    const TREND_STYLES = [
+      'Dark Streetwear',
+      'Cuir & Cargo',
+      'Tailoring Oversize',
+      'Minimaliste Noir',
+      'Gorpcore / Tech',
       'Workwear',
-      'Gorpcore',
-      'Monochrome',
-      'Tailoring Décontracté',
-      'Avant-Garde'
+      'Quiet Luxury',
+      'Layering Hiver',
+      'Monochrome Sombre'
     ];
 
-    const makePlaceholderSvg = (label, bg, accent) => {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'>
-        <rect width='400' height='500' fill='${bg}'/>
-        <rect x='24' y='24' width='352' height='452' rx='18' fill='none' stroke='${accent}' stroke-width='2' stroke-opacity='0.45'/>
-        <circle cx='200' cy='210' r='56' fill='${accent}' fill-opacity='0.18'/>
-        <text x='200' y='218' text-anchor='middle' font-family='Inter, sans-serif' font-size='16' font-weight='600' fill='#F7F9F8' opacity='0.85'>${label}</text>
-        <text x='200' y='430' text-anchor='middle' font-family='Inter, sans-serif' font-size='12' fill='#8E9B93' letter-spacing='2'>PIÈCE DÉMO</text>
-      </svg>`;
+    const CELEBRITY_SUGGESTIONS = [
+      { name: 'Hailey Bieber', note: 'Blazers oversize, cuir noir, basiques épurés, lunettes fines & bijoux discrets' },
+      { name: 'Bella Hadid', note: 'Streetwear 90s/Y2K sombre, pantalons larges, vestes en cuir, layering pointu' },
+      { name: 'A$AP Rocky', note: 'Mix tailoring & streetwear, volumes amples, accessoires forts et superpositions' },
+      { name: 'Jacob Elordi', note: 'Basiques impeccables, pantalons droits/larges, sacs iconiques, vibe décontractée chic' },
+      { name: 'Zendaya', note: 'Silhouettes nettes, coupes architecturales, tailoring moderne et monochromes forts' },
+      { name: 'Rihanna', note: 'Oversize assumé, manteaux longs, cuir, streetwear luxe et bijoux accumulés' },
+      { name: 'Kendall Jenner', note: 'Minimalisme studio, trenchs longs, maille fine, monochrome noir/neutres' },
+      { name: 'Timothée Chalamet', note: 'Silhouettes fluides, vestes courtes structurées, boots et détails avant-garde' },
+      { name: 'Zoë Kravitz', note: 'Chic minimaliste sombre, manteaux droits, coupes nettes, zéro superflu' },
+      { name: 'Jennie (BLACKPINK)', note: 'Contrastes ajusté/oversize, noir & gris, accessoires tendance et coupes nettes' },
+      { name: 'Tyler, The Creator', note: 'Workwear, coupes larges, superpositions preppy-street et couleurs terre/forêt' },
+      { name: 'Dua Lipa', note: 'Cuir noir, silhouettes affirmées, streetwear nuit et pièces fortes' },
+      { name: 'Rosalía', note: 'Avant-garde sombre, cuir, boots épaisses, volumes asymétriques' },
+      { name: 'Pharrell Williams', note: 'Workwear luxe, proportions maîtrisées, accessoires signature' }
+    ];
+
+    // Transparent cut-out SVG garment placeholders so the studio white canvas shines immediately
+    const makeCutoutSvg = (type, fill, accent) => {
+      let shape = '';
+      if (type === 'tee') {
+        shape = `<path d='M120 70 L165 55 Q200 78 235 55 L280 70 L335 135 L290 175 L268 150 L268 410 L132 410 L132 150 L110 175 L65 135 Z' fill='${fill}' stroke='${accent}' stroke-width='4'/>`;
+      } else if (type === 'jacket') {
+        shape = `<path d='M110 65 L165 52 L200 95 L235 52 L290 65 L350 155 L325 360 L282 360 L275 185 L275 415 L125 415 L125 185 L118 360 L75 360 L50 155 Z' fill='${fill}' stroke='${accent}' stroke-width='4'/><line x1='200' y1='95' x2='200' y2='415' stroke='${accent}' stroke-width='3' opacity='0.6'/>`;
+      } else if (type === 'pants') {
+        shape = `<path d='M125 60 L275 60 L300 425 L218 425 L200 205 L182 425 L100 425 Z' fill='${fill}' stroke='${accent}' stroke-width='4'/>`;
+      } else if (type === 'shoe') {
+        shape = `<path d='M75 280 Q95 215 155 215 L220 250 Q295 255 335 295 L335 335 L68 335 Z' fill='${fill}' stroke='${accent}' stroke-width='4'/><rect x='66' y='325' width='272' height='22' rx='8' fill='${accent}'/>`;
+      } else if (type === 'ring') {
+        shape = `<circle cx='200' cy='240' r='78' fill='none' stroke='${fill}' stroke-width='26'/><rect x='160' y='145' width='80' height='44' rx='10' fill='${accent}'/>`;
+      } else {
+        shape = `<path d='M140 160 Q200 85 260 160' fill='none' stroke='${fill}' stroke-width='14'/><rect x='100' y='160' width='200' height='190' rx='26' fill='${fill}' stroke='${accent}' stroke-width='4'/>`;
+      }
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 460'>${shape}</svg>`;
       return 'data:image/svg+xml,' + encodeURIComponent(svg);
     };
 
     const STARTER_WARDROBE = [
       {
-        id: 'demo-1',
-        name: 'T-shirt Heavyweight Oversize',
-        brand: 'COS',
-        size: 'M',
-        category: 'Hauts',
-        color: 'Noir délavé',
-        material: 'Coton épais 280g',
-        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'],
-        url: 'https://www.cos.com',
-        frontImg: makePlaceholderSvg('T-SHIRT NOIR', '#141816', '#40916C'),
-        backImg: ''
+        id: 'demo-1', name: 'T-shirt Heavyweight Oversize', brand: 'COS', size: 'M',
+        category: 'Hauts', color: 'Noir délavé', material: 'Coton épais 280g',
+        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'], url: 'https://www.cos.com',
+        frontImg: makeCutoutSvg('tee', '#161817', '#3B423F'), backImg: '', isCutout: true
       },
       {
-        id: 'demo-2',
-        name: 'Veste Workwear Detroit',
-        brand: 'Carhartt WIP',
-        size: 'M',
-        category: 'Manteaux & Vestes',
-        color: 'Vert forêt',
-        material: 'Canvas coton',
-        seasons: ['Automne', 'Hiver', 'Printemps'],
-        url: 'https://www.carhartt-wip.com',
-        frontImg: makePlaceholderSvg('VESTE FORÊT', '#13261D', '#52B788'),
-        backImg: ''
+        id: 'demo-2', name: 'Veste Workwear Detroit', brand: 'Carhartt WIP', size: 'M',
+        category: 'Manteaux & Vestes', color: 'Vert forêt', material: 'Canvas coton',
+        seasons: ['Automne', 'Hiver', 'Printemps'], url: 'https://www.carhartt-wip.com',
+        frontImg: makeCutoutSvg('jacket', '#1B4332', '#40916C'), backImg: '', isCutout: true
       },
       {
-        id: 'demo-3',
-        name: 'Pantalon Large à Pinces',
-        brand: 'Uniqlo U',
-        size: 'S / 38',
-        category: 'Bas',
-        color: 'Anthracite',
-        material: 'Laine mélangée',
-        seasons: ['Automne', 'Hiver', 'Printemps'],
-        url: 'https://www.uniqlo.com',
-        frontImg: makePlaceholderSvg('PANTALON LARGE', '#1A1D1C', '#8E9B93'),
-        backImg: ''
+        id: 'demo-3', name: 'Pantalon Large à Pinces', brand: 'Uniqlo U', size: '38',
+        category: 'Bas', color: 'Anthracite', material: 'Laine mélangée',
+        seasons: ['Automne', 'Hiver', 'Printemps'], url: 'https://www.uniqlo.com',
+        frontImg: makeCutoutSvg('pants', '#232726', '#4E5753'), backImg: '', isCutout: true
       },
       {
-        id: 'demo-4',
-        name: 'Sneakers Technique XT-6',
-        brand: 'Salomon',
-        size: '40',
-        category: 'Chaussures',
-        color: 'Noir / Phantom',
-        material: 'Mesh & Synthétique',
-        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'],
-        url: 'https://www.salomon.com',
-        frontImg: makePlaceholderSvg('SALOMON XT-6', '#101312', '#40916C'),
-        backImg: ''
+        id: 'demo-4', name: 'Sneakers Technique XT-6', brand: 'Salomon', size: '40',
+        category: 'Chaussures', color: 'Noir / Phantom', material: 'Mesh & Synthétique',
+        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'], url: 'https://www.salomon.com',
+        frontImg: makeCutoutSvg('shoe', '#141716', '#2D6A4F'), backImg: '', isCutout: true
       },
       {
-        id: 'demo-5',
-        name: 'Bague Chevalière Brossée',
-        brand: 'Tom Wood',
-        size: '54',
-        category: 'Bijoux',
-        color: 'Argent 925',
-        material: 'Argent massif',
-        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'],
-        url: '',
-        frontImg: makePlaceholderSvg('BAGUE ARGENT', '#171A19', '#C8D3CD'),
-        backImg: ''
+        id: 'demo-5', name: 'Bague Chevalière Brossée', brand: 'Tom Wood', size: '54',
+        category: 'Bijoux', color: 'Argent 925', material: 'Argent massif',
+        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'], url: '',
+        frontImg: makeCutoutSvg('ring', '#9CA3AF', '#D1D5DB'), backImg: '', isCutout: true
       },
       {
-        id: 'demo-6',
-        name: 'Sac Bandoulière Nylon',
-        brand: 'Porter-Yoshida',
-        size: 'Unique',
-        category: 'Sacs & Accessoires',
-        color: 'Noir mat',
-        material: 'Nylon technique',
-        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'],
-        url: '',
-        frontImg: makePlaceholderSvg('SAC NYLON', '#121614', '#2D6A4F'),
-        backImg: ''
+        id: 'demo-6', name: 'Sac Bandoulière Nylon', brand: 'Porter-Yoshida', size: 'Unique',
+        category: 'Sacs & Accessoires', color: 'Noir mat', material: 'Nylon technique',
+        seasons: ['Printemps', 'Été', 'Automne', 'Hiver'], url: '',
+        frontImg: makeCutoutSvg('bag', '#181C1A', '#40916C'), backImg: '', isCutout: true
       }
     ];
 
     const STARTER_ICONS = [
-      { id: 'ic-1', name: 'Hailey Bieber', note: 'Oversize maîtrisé, vestes structurées, minimalisme chic', active: true },
-      { id: 'ic-2', name: 'A$AP Rocky', note: 'Superpositions audacieuses, tailoring + streetwear pointu', active: false },
-      { id: 'ic-3', name: 'Jacob Elordi', note: 'Basiques parfaits, coupes droites, sacs et accessoires forts', active: false },
-      { id: 'ic-4', name: 'Zendaya', note: 'Silhouettes nettes, jeu de proportions et détails forts', active: false }
+      { id: 'ic-1', name: 'Hailey Bieber', note: 'Blazers oversize, cuir noir, basiques épurés, lunettes fines', active: true },
+      { id: 'ic-2', name: 'Bella Hadid', note: 'Streetwear 90s sombre, pantalons larges, vestes en cuir, layering', active: true },
+      { id: 'ic-3', name: 'A$AP Rocky', note: 'Mix tailoring & streetwear, volumes amples, accessoires forts', active: false },
+      { id: 'ic-4', name: 'Jacob Elordi', note: 'Basiques impeccables, pantalons larges, sacs iconiques', active: false }
     ];
 
     const SEASON_GUIDES = [
       {
-        id: 'Hiver',
-        title: "Hiver — L'Art du Layering",
-        subtitle: 'Superposer sans alourdir la silhouette',
+        id: 'Hiver', title: "Hiver — L'Art du Layering", subtitle: 'Superposer sans alourdir la silhouette',
         rules: [
-          { title: 'La règle des 3 couches', text: '1) Base respirante près du corps (mérinos ou coton fin). 2) Couche isolante texturée (maille, polaire, surchemise). 3) Pièce structurante coupe-vent (manteau laine, parka, cuir).' },
-          { title: 'Contraste des matières', text: 'En monochrome sombre (noir, anthracite, vert forêt), ce sont les textures qui créent le relief : laine bouclée + nylon mat + cuir lisse + bijoux argent.' },
-          { title: 'Jeu de longueurs', text: 'Laisse dépasser 2 à 3 cm de ton t-shirt ou chemise sous un pull court, puis encadre avec un manteau long pour allonger la ligne.' }
+          { title: 'La règle des 3 couches', text: '1) Base fine respirante (mérinos/coton). 2) Couche isolante texturée (maille, hoodie, surchemise). 3) Pièce structurante (manteau long laine, cuir, parka).' },
+          { title: 'Contraste des matières', text: 'En monochrome sombre, ce sont les matières qui créent le relief : cuir + laine + denim brut + nylon mat + argent.' },
+          { title: 'Jeu de longueurs', text: 'Laisse dépasser 2 à 3 cm de ton t-shirt ou chemise sous un pull court, encadré par un manteau long.' }
         ]
       },
       {
-        id: 'Automne',
-        title: 'Automne — Volumes & Transitions',
-        subtitle: 'Vestes utilitaires et palettes organiques',
+        id: 'Automne', title: 'Automne — Volumes & Transitions', subtitle: 'Vestes fortes et palettes organiques',
         rules: [
-          { title: 'La veste en pièce maîtresse', text: 'Veste workwear, trench fluide ou bomber : construis le reste de la tenue en sobriété autour d’elle.' },
-          { title: 'Palette profonde', text: 'Associe le noir avec le vert forêt, l’ardoise, le kaki foncé et l’écru cassé pour une allure moderne et unisexe.' },
-          { title: 'Chaussures ancrées', text: 'Derbies à semelle épaisse, boots minimalistes ou sneakers techniques équilibrent parfaitement les pantalons larges.' }
+          { title: 'La veste en pièce maîtresse', text: 'Veste cuir, workwear ou blazer structuré : construis le reste du look en sobriété autour d’elle.' },
+          { title: 'Palette profonde', text: 'Noir, vert forêt, gris ardoise, kaki foncé et touches d’écru pour une allure éditoriale unisexe.' },
+          { title: 'Chaussures ancrées', text: 'Boots à semelle épaisse, derbies ou sneakers techniques équilibrent parfaitement les pantalons larges.' }
         ]
       },
       {
-        id: 'Printemps',
-        title: 'Printemps — Légèreté Structurée',
-        subtitle: 'Coupes nettes et couches modulables',
+        id: 'Printemps', title: 'Printemps — Légèreté Structurée', subtitle: 'Coupes nettes et couches modulables',
         rules: [
-          { title: 'La surchemise ouverte', text: 'Portée sur un débardeur côtelé ou un t-shirt épais, elle s’adapte aux écarts de température matin/soir.' },
-          { title: 'Proportions 1/3 — 2/3', text: 'Un haut légèrement cropped ou rentré avec un pantalon taille moyenne/haute allonge immédiatement la silhouette.' },
-          { title: 'Accessoires visibles', text: 'Moins d’épaisseurs = plus de place pour les bijoux (chaînes fines, bagues, montre) et une belle paire de lunettes.' }
+          { title: 'La surchemise ouverte', text: 'Portée sur un débardeur côtelé ou un t-shirt épais, idéale pour les écarts de température.' },
+          { title: 'Proportions 1/3 — 2/3', text: 'Haut légèrement court ou rentré + pantalon large taille moyenne/haute = silhouette allongée.' },
+          { title: 'Accessoires visibles', text: 'Moins d’épaisseurs = place aux bijoux (bagues, chaînes), lunettes fines et sacs structurés.' }
         ]
       },
       {
-        id: 'Été',
-        title: 'Été — Minimalisme & Matières',
-        subtitle: 'Rester affûté(e) malgré la chaleur',
+        id: 'Été', title: 'Été — Minimalisme & Matières', subtitle: 'Rester affûté(e) malgré la chaleur',
         rules: [
-          { title: 'Matières naturelles', text: 'Privilégie le lin, la popeline de coton et le coton heavyweight respirant qui gardent une belle tenue sans coller.' },
-          { title: 'Le pouvoir des coupes amples', text: 'Un short bermuda structuré ou un pantalon fluide laisse circuler l’air tout en gardant une allure éditoriale.' },
-          { title: 'Détails qui signent le look', text: 'Quand la tenue se résume à 2 pièces, ce sont les chaussures, le sac et les bijoux qui font 100 % de la différence.' }
+          { title: 'Matières naturelles', text: 'Lin, popeline de coton et coton heavyweight respirant qui gardent une belle tenue.' },
+          { title: 'Coupes amples', text: 'Jort / bermuda structuré ou pantalon fluide laissent circuler l’air avec un rendu pointu.' },
+          { title: 'Détails qui signent le look', text: 'Quand la tenue se résume à 2 pièces, chaussures + sac + lunettes + bijoux font 100 % du style.' }
         ]
       }
     ];
@@ -340,38 +310,114 @@
       { key: 'bust', label: 'Buste', deg: 'Portrait' }
     ];
 
-    /* ==================== HELPERS ==================== */
-    const compressImage = (file, maxWidth = 640, quality = 0.72) => {
+    /* ==================== STORAGE & IMAGE HELPERS ==================== */
+    const loadState = (newKey, oldKey, fallback) => {
+      try {
+        const val = localStorage.getItem(newKey) ?? localStorage.getItem(oldKey);
+        if (val === null) return fallback;
+        return typeof fallback === 'string' ? val : JSON.parse(val);
+      } catch {
+        return fallback;
+      }
+    };
+
+    const compressImage = (srcOrFile, maxWidth = 640, quality = 0.78, keepPng = false) => {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
+        const processImg = (dataUrl) => {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            canvas.width = width;
-            canvas.height = height;
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(keepPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
-          img.src = e.target.result;
+          img.src = dataUrl;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        if (typeof srcOrFile === 'string') {
+          processImg(srcOrFile);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (e) => processImg(e.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(srcOrFile);
+        }
+      });
+    };
+
+    // Fast, reliable client-side edge flood-fill background remover (Cut-Out effect)
+    const removeBackgroundCutout = (imageDataUrl, tolerance = 38) => {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const maxW = 540;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          // Sample average background color from the 4 corners
+          const samplePts = [
+            [2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3],
+            [Math.floor(w / 2), 2], [2, Math.floor(h / 2)], [w - 3, Math.floor(h / 2)]
+          ];
+          const seeds = samplePts.map(([x, y]) => {
+            const idx = (y * w + x) * 4;
+            return [data[idx], data[idx + 1], data[idx + 2]];
+          });
+
+          const visited = new Uint8Array(w * h);
+          const queue = [];
+          const pushSeed = (x, y) => {
+            const p = y * w + x;
+            if (!visited[p]) { visited[p] = 1; queue.push(p); }
+          };
+          for (let x = 0; x < w; x += 2) { pushSeed(x, 0); pushSeed(x, h - 1); }
+          for (let y = 0; y < h; y += 2) { pushSeed(0, y); pushSeed(w - 1, y); }
+
+          const tolSq = tolerance * tolerance * 3;
+          const colorMatch = (r, g, b, refR, refG, refB) => {
+            const dr = r - refR, dg = g - refG, db = b - refB;
+            return (dr * dr + dg * dg + db * db) <= tolSq;
+          };
+
+          const matchesAnyCorner = (r, g, b) => seeds.some(([sr, sg, sb]) => colorMatch(r, g, b, sr, sg, sb));
+
+          let head = 0;
+          while (head < queue.length) {
+            const p = queue[head++];
+            const idx = p * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            if (!matchesAnyCorner(r, g, b)) continue;
+            data[idx + 3] = 0; // transparent
+
+            const x = p % w, y = (p - x) / w;
+            if (x > 0) { const np = p - 1; if (!visited[np]) { visited[np] = 1; queue.push(np); } }
+            if (x < w - 1) { const np = p + 1; if (!visited[np]) { visited[np] = 1; queue.push(np); } }
+            if (y > 0) { const np = p - w; if (!visited[np]) { visited[np] = 1; queue.push(np); } }
+            if (y < h - 1) { const np = p + w; if (!visited[np]) { visited[np] = 1; queue.push(np); } }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = reject;
+        img.src = imageDataUrl;
       });
     };
 
     const getStorageSizeKB = () => {
       let total = 0;
       for (let key in localStorage) {
-        if (localStorage.hasOwnProperty(key) && key.startsWith('cloz_')) {
+        if (localStorage.hasOwnProperty(key) && (key.startsWith('rak_') || key.startsWith('cloz_'))) {
           total += (localStorage[key].length + key.length) * 2;
         }
       }
@@ -383,13 +429,8 @@
       const parts = [{ text: prompt }];
       if (imageDataUrl && imageDataUrl.startsWith('data:image/')) {
         const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-        if (match) {
-          parts.push({
-            inlineData: {
-              mimeType: match[1],
-              data: match[2]
-            }
-          });
+        if (match && match[1] !== 'image/svg+xml') {
+          parts.push({ inlineData: { mimeType: match[1], data: match[2] } });
         }
       }
       const body = {
@@ -414,89 +455,204 @@
       return text;
     };
 
+    /* ==================== LIVE CAMERA MODAL (getUserMedia) ==================== */
+    function CameraModal({ defaultFacing = 'environment', onCapture, onClose, showToast }) {
+      const videoRef = useRef(null);
+      const streamRef = useRef(null);
+      const [facingMode, setFacingMode] = useState(defaultFacing);
+      const [captured, setCaptured] = useState(null);
+      const [error, setError] = useState('');
+
+      const stopStream = () => {
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach(t => t.stop());
+          streamRef.current = null;
+        }
+      };
+
+      useEffect(() => {
+        let active = true;
+        const startCam = async () => {
+          stopStream();
+          setError('');
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            setError("La caméra directe n'est pas supportée sur ce navigateur (HTTPS requis). Utilise le bouton Galerie.");
+            return;
+          }
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: facingMode }, width: { ideal: 1080 }, height: { ideal: 1440 } },
+              audio: false
+            });
+            if (!active) { stream.getTracks().forEach(t => t.stop()); return; }
+            streamRef.current = stream;
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+              await videoRef.current.play().catch(() => {});
+            }
+          } catch (err) {
+            setError("Accès caméra refusé ou indisponible. Vérifie les autorisations de Chrome pour ce site.");
+          }
+        };
+        if (!captured) startCam();
+        return () => { active = false; stopStream(); };
+      }, [facingMode, captured]);
+
+      const takePhoto = () => {
+        const video = videoRef.current;
+        if (!video) return;
+        const canvas = document.createElement('canvas');
+        const w = video.videoWidth || 720;
+        const h = video.videoHeight || 960;
+        const maxW = 720;
+        const scale = w > maxW ? maxW / w : 1;
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        const ctx = canvas.getContext('2d');
+        if (facingMode === 'user') {
+          ctx.translate(canvas.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        setCaptured(canvas.toDataURL('image/jpeg', 0.8));
+        stopStream();
+      };
+
+      return (
+        <div className="fixed inset-0 z-[60] bg-black flex flex-col justify-between max-w-md mx-auto">
+          {/* Top Bar */}
+          <div className="flex items-center justify-between px-4 py-3.5 bg-obsidian/90 border-b border-borderline">
+            <span className="text-xs font-semibold uppercase tracking-widest text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-forest-glow animate-pulse" />
+              Caméra Rak.
+            </span>
+            <div className="flex items-center gap-2">
+              {!captured && !error && (
+                <button
+                  onClick={() => setFacingMode(prev => prev === 'environment' ? 'user' : 'environment')}
+                  className="p-2 rounded-full bg-surface border border-borderline text-white"
+                  title="Changer de caméra"
+                >
+                  <Icon name="switchCam" className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                onClick={() => { stopStream(); onClose(); }}
+                className="p-2 rounded-full bg-surface border border-borderline text-[#8E9B93]"
+              >
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Viewfinder */}
+          <div className="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
+            {error ? (
+              <div className="p-6 text-center space-y-3 max-w-xs">
+                <Icon name="camera" className="w-10 h-10 text-red-400 mx-auto" />
+                <p className="text-xs text-[#D6E0DA] leading-relaxed">{error}</p>
+                <button onClick={onClose} className="px-4 py-2 rounded-full bg-white text-obsidian text-xs font-semibold">
+                  Fermer
+                </button>
+              </div>
+            ) : captured ? (
+              <img src={captured} alt="Aperçu" className="w-full h-full object-contain bg-obsidian" />
+            ) : (
+              <>
+                <video
+                  ref={videoRef}
+                  playsInline
+                  autoPlay
+                  muted
+                  className={`w-full h-full object-cover ${facingMode === 'user' ? 'scale-x-[-1]' : ''}`}
+                />
+                <div className="pointer-events-none absolute inset-6 border border-white/25 rounded-3xl" />
+              </>
+            )}
+          </div>
+
+          {/* Bottom Controls */}
+          <div className="p-5 bg-obsidian/95 border-t border-borderline safe-pb">
+            {captured ? (
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  onClick={() => setCaptured(null)}
+                  className="py-3 rounded-2xl bg-surface border border-borderline text-xs font-semibold text-white"
+                >
+                  Reprendre
+                </button>
+                <button
+                  onClick={() => { onCapture(captured); onClose(); }}
+                  className="py-3 rounded-2xl bg-forest border border-forest-light text-xs font-semibold text-white"
+                >
+                  Valider la photo
+                </button>
+              </div>
+            ) : !error ? (
+              <div className="flex flex-col items-center gap-2">
+                <button
+                  onClick={takePhoto}
+                  className="w-16 h-16 rounded-full border-4 border-white flex items-center justify-center active:scale-95 transition"
+                  aria-label="Prendre la photo"
+                >
+                  <span className="w-12 h-12 rounded-full bg-white block" />
+                </button>
+                <span className="text-[11px] text-[#8E9B93]">Astuce : un fond uni facilite le détourage Cut-out</span>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
     /* ==================== MAIN APP ==================== */
-    function ClozApp() {
+    function RakApp() {
       const [activeTab, setActiveTab] = useState('dressing');
       const [toast, setToast] = useState(null);
 
-      // Persistent States
-      const [wardrobe, setWardrobe] = useState(() => {
-        try {
-          const saved = localStorage.getItem('cloz_wardrobe');
-          return saved ? JSON.parse(saved) : STARTER_WARDROBE;
-        } catch { return STARTER_WARDROBE; }
-      });
-
-      const [myPhotos, setMyPhotos] = useState(() => {
-        try {
-          const saved = localStorage.getItem('cloz_my_photos');
-          return saved ? JSON.parse(saved) : { front: '', right: '', back: '', left: '', bust: '' };
-        } catch { return { front: '', right: '', back: '', left: '', bust: '' }; }
-      });
-
-      const [profileNotes, setProfileNotes] = useState(() => localStorage.getItem('cloz_profile_notes') || '');
-
-      const [styleIcons, setStyleIcons] = useState(() => {
-        try {
-          const saved = localStorage.getItem('cloz_style_icons');
-          return saved ? JSON.parse(saved) : STARTER_ICONS;
-        } catch { return STARTER_ICONS; }
-      });
-
-      const [selectedAesthetics, setSelectedAesthetics] = useState(() => {
-        try {
-          const saved = localStorage.getItem('cloz_aesthetics');
-          return saved ? JSON.parse(saved) : ['Minimaliste', 'Streetwear Chic'];
-        } catch { return ['Minimaliste', 'Streetwear Chic']; }
-      });
-
-      const [savedLooks, setSavedLooks] = useState(() => {
-        try {
-          const saved = localStorage.getItem('cloz_saved_looks');
-          return saved ? JSON.parse(saved) : [];
-        } catch { return []; }
-      });
-
-      const [apiKey, setApiKey] = useState(() => localStorage.getItem('cloz_api_key') || '');
-      const [aiModel, setAiModel] = useState(() => localStorage.getItem('cloz_ai_model') || 'gemini-2.5-flash');
+      // Persistent States (with automatic migration from cloz_* keys)
+      const [wardrobe, setWardrobe] = useState(() => loadState('rak_wardrobe', 'cloz_wardrobe', STARTER_WARDROBE));
+      const [myPhotos, setMyPhotos] = useState(() => loadState('rak_my_photos', 'cloz_my_photos', { front: '', right: '', back: '', left: '', bust: '' }));
+      const [profileNotes, setProfileNotes] = useState(() => loadState('rak_profile_notes', 'cloz_profile_notes', ''));
+      const [styleIcons, setStyleIcons] = useState(() => loadState('rak_style_icons', 'cloz_style_icons', STARTER_ICONS));
+      const [selectedTrends, setSelectedTrends] = useState(() => loadState('rak_trends', 'cloz_aesthetics', ['Dark Streetwear', 'Tailoring Oversize', 'Minimaliste Noir']));
+      const [moodboardPins, setMoodboardPins] = useState(() => loadState('rak_moodboard_pins', 'cloz_moodboard_pins', []));
+      const [savedLooks, setSavedLooks] = useState(() => loadState('rak_saved_looks', 'cloz_saved_looks', []));
+      const [apiKey, setApiKey] = useState(() => loadState('rak_api_key', 'cloz_api_key', ''));
+      const [aiModel, setAiModel] = useState(() => loadState('rak_ai_model', 'cloz_ai_model', 'gemini-2.5-flash'));
 
       // Modals
       const [showSettings, setShowSettings] = useState(false);
       const [showItemModal, setShowItemModal] = useState(false);
       const [editingItem, setEditingItem] = useState(null);
       const [previewLook360, setPreviewLook360] = useState(null);
-
-      // Safe localStorage persistence
-      const persist = (key, val) => {
-        try {
-          localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
-        } catch (e) {
-          showToast("Mémoire locale presque pleine ! Exporte une sauvegarde dans Réglages.", "error");
-        }
-      };
-
-      useEffect(() => { persist('cloz_wardrobe', wardrobe); }, [wardrobe]);
-      useEffect(() => { persist('cloz_my_photos', myPhotos); }, [myPhotos]);
-      useEffect(() => { persist('cloz_profile_notes', profileNotes); }, [profileNotes]);
-      useEffect(() => { persist('cloz_style_icons', styleIcons); }, [styleIcons]);
-      useEffect(() => { persist('cloz_aesthetics', selectedAesthetics); }, [selectedAesthetics]);
-      useEffect(() => { persist('cloz_saved_looks', savedLooks); }, [savedLooks]);
-      useEffect(() => { persist('cloz_api_key', apiKey); }, [apiKey]);
-      useEffect(() => { persist('cloz_ai_model', aiModel); }, [aiModel]);
+      const [cameraConfig, setCameraConfig] = useState(null); // { facing, onDone }
 
       const showToast = (msg, type = 'success') => {
         setToast({ msg, type });
         setTimeout(() => setToast(null), 3200);
       };
 
-      const openAddItem = () => {
-        setEditingItem(null);
-        setShowItemModal(true);
+      const persist = (key, val) => {
+        try {
+          localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
+        } catch {
+          showToast("Mémoire locale pleine ! Exporte une sauvegarde dans Réglages.", "error");
+        }
       };
 
-      const openEditItem = (item) => {
-        setEditingItem(item);
-        setShowItemModal(true);
+      useEffect(() => { persist('rak_wardrobe', wardrobe); }, [wardrobe]);
+      useEffect(() => { persist('rak_my_photos', myPhotos); }, [myPhotos]);
+      useEffect(() => { persist('rak_profile_notes', profileNotes); }, [profileNotes]);
+      useEffect(() => { persist('rak_style_icons', styleIcons); }, [styleIcons]);
+      useEffect(() => { persist('rak_trends', selectedTrends); }, [selectedTrends]);
+      useEffect(() => { persist('rak_moodboard_pins', moodboardPins); }, [moodboardPins]);
+      useEffect(() => { persist('rak_saved_looks', savedLooks); }, [savedLooks]);
+      useEffect(() => { persist('rak_api_key', apiKey); }, [apiKey]);
+      useEffect(() => { persist('rak_ai_model', aiModel); }, [aiModel]);
+
+      const openCamera = (onDone, facing = 'environment') => {
+        setCameraConfig({ facing, onDone });
       };
 
       const saveItem = (itemData) => {
@@ -510,57 +666,50 @@
         setShowItemModal(false);
       };
 
-      const deleteItem = (id) => {
-        setWardrobe(prev => prev.filter(i => i.id !== id));
-        showToast("Pièce supprimée");
-      };
-
       return (
         <div className="min-h-screen max-w-md mx-auto bg-obsidian text-[#F7F9F8] flex flex-col relative pb-24">
           {/* HEADER */}
-          <header className="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-borderline px-5 py-3.5 flex items-center justify-between">
+          <header className="sticky top-0 z-30 bg-obsidian/92 backdrop-blur-md border-b border-borderline px-5 py-3.5 flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="cloz-wordmark text-3xl text-white tracking-tight">
-                Cloz<span className="text-forest-light">.</span>
+              <span className="rak-wordmark text-3xl text-white tracking-tight">
+                Rak<span className="text-forest-light">.</span>
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E9B93] font-medium">
-                v1
+                v2
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowSettings(true)}
-                className="relative p-2.5 rounded-full bg-surface border border-borderline hover:border-forest-light transition"
-                aria-label="Réglages"
-              >
-                <Icon name="settings" className="w-4 h-4 text-[#D6E0DA]" />
-                <span
-                  title={apiKey ? "Clé IA configurée" : "Clé IA non configurée"}
-                  className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${apiKey ? 'bg-forest-glow' : 'bg-amber-400'}`}
-                />
-              </button>
-            </div>
+            <button
+              onClick={() => setShowSettings(true)}
+              className="relative p-2.5 rounded-full bg-surface border border-borderline hover:border-forest-light transition"
+              aria-label="Réglages"
+            >
+              <Icon name="settings" className="w-4 h-4 text-[#D6E0DA]" />
+              <span
+                title={apiKey ? "Clé IA configurée" : "Clé IA non configurée"}
+                className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${apiKey ? 'bg-forest-glow' : 'bg-amber-400'}`}
+              />
+            </button>
           </header>
 
           {/* TOAST */}
           {toast && (
-            <div className={`fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-medium shadow-xl border flex items-center gap-2 max-w-[90vw] ${
+            <div className={`fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-medium shadow-xl border max-w-[90vw] text-center ${
               toast.type === 'error'
                 ? 'bg-red-950/95 border-red-700 text-red-100'
                 : 'bg-forest-dark/95 border-forest-light text-white'
             }`}>
-              <span>{toast.msg}</span>
+              {toast.msg}
             </div>
           )}
 
-          {/* MAIN CONTENT */}
+          {/* MAIN */}
           <main className="flex-1 px-4 pt-4">
             {activeTab === 'dressing' && (
               <DressingTab
                 wardrobe={wardrobe}
-                onAdd={openAddItem}
-                onEdit={openEditItem}
-                onDelete={deleteItem}
+                onAdd={() => { setEditingItem(null); setShowItemModal(true); }}
+                onEdit={(item) => { setEditingItem(item); setShowItemModal(true); }}
+                onDelete={(id) => { setWardrobe(prev => prev.filter(i => i.id !== id)); showToast("Pièce supprimée"); }}
               />
             )}
             {activeTab === 'moi' && (
@@ -569,6 +718,25 @@
                 setMyPhotos={setMyPhotos}
                 profileNotes={profileNotes}
                 setProfileNotes={setProfileNotes}
+                openCamera={openCamera}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'moodboard' && (
+              <MoodboardTab
+                wardrobe={wardrobe}
+                moodboardPins={moodboardPins}
+                setMoodboardPins={setMoodboardPins}
+                selectedTrends={selectedTrends}
+                setSelectedTrends={setSelectedTrends}
+                apiKey={apiKey}
+                aiModel={aiModel}
+                onOpenSettings={() => setShowSettings(true)}
+                onSaveLook={(look) => {
+                  setSavedLooks(prev => [{ ...look, id: 'look-' + Date.now(), date: new Date().toLocaleDateString('fr-FR') }, ...prev]);
+                  showToast("Tenue enregistrée dans Mes Looks");
+                }}
+                onPreview360={(look) => setPreviewLook360(look)}
                 showToast={showToast}
               />
             )}
@@ -577,8 +745,10 @@
                 wardrobe={wardrobe}
                 styleIcons={styleIcons}
                 setStyleIcons={setStyleIcons}
-                selectedAesthetics={selectedAesthetics}
-                setSelectedAesthetics={setSelectedAesthetics}
+                selectedTrends={selectedTrends}
+                setSelectedTrends={setSelectedTrends}
+                savedLooks={savedLooks}
+                onDeleteLook={(id) => { setSavedLooks(prev => prev.filter(l => l.id !== id)); showToast("Look supprimé"); }}
                 apiKey={apiKey}
                 aiModel={aiModel}
                 onOpenSettings={() => setShowSettings(true)}
@@ -599,17 +769,6 @@
                 showToast={showToast}
               />
             )}
-            {activeTab === 'looks' && (
-              <LooksTab
-                savedLooks={savedLooks}
-                wardrobe={wardrobe}
-                onDeleteLook={(id) => {
-                  setSavedLooks(prev => prev.filter(l => l.id !== id));
-                  showToast("Look supprimé");
-                }}
-                onPreview360={(look) => setPreviewLook360(look)}
-              />
-            )}
           </main>
 
           {/* BOTTOM NAV */}
@@ -618,9 +777,9 @@
               {[
                 { id: 'dressing', label: 'Dressing', icon: 'shirt' },
                 { id: 'moi', label: 'Moi 360°', icon: 'user360' },
+                { id: 'moodboard', label: 'Moodboard', icon: 'grid' },
                 { id: 'styliste', label: 'Styliste', icon: 'sparkles' },
-                { id: 'saisons', label: 'Saisons', icon: 'layers' },
-                { id: 'looks', label: 'Looks', icon: 'bookmark' }
+                { id: 'saisons', label: 'Saisons', icon: 'layers' }
               ].map(tab => {
                 const active = activeTab === tab.id;
                 return (
@@ -645,6 +804,7 @@
               initialItem={editingItem}
               apiKey={apiKey}
               aiModel={aiModel}
+              openCamera={openCamera}
               onClose={() => setShowItemModal(false)}
               onSave={saveItem}
               onOpenSettings={() => { setShowItemModal(false); setShowSettings(true); }}
@@ -660,19 +820,17 @@
               setAiModel={setAiModel}
               onClose={() => setShowSettings(false)}
               showToast={showToast}
-              onResetDemo={() => {
-                setWardrobe(STARTER_WARDROBE);
-                showToast("Pièces démo restaurées");
-              }}
+              onResetDemo={() => { setWardrobe(STARTER_WARDROBE); showToast("Pièces démo restaurées"); }}
               onImportBackup={(data) => {
                 if (data.wardrobe) setWardrobe(data.wardrobe);
                 if (data.myPhotos) setMyPhotos(data.myPhotos);
                 if (data.styleIcons) setStyleIcons(data.styleIcons);
+                if (data.moodboardPins) setMoodboardPins(data.moodboardPins);
                 if (data.savedLooks) setSavedLooks(data.savedLooks);
                 if (data.profileNotes !== undefined) setProfileNotes(data.profileNotes);
-                showToast("Sauvegarde importée avec succès");
+                showToast("Sauvegarde importée !");
               }}
-              exportData={{ wardrobe, myPhotos, styleIcons, savedLooks, profileNotes }}
+              exportData={{ wardrobe, myPhotos, styleIcons, moodboardPins, savedLooks, profileNotes }}
             />
           )}
 
@@ -684,11 +842,20 @@
               onClose={() => setPreviewLook360(null)}
             />
           )}
+
+          {cameraConfig && (
+            <CameraModal
+              defaultFacing={cameraConfig.facing}
+              onCapture={cameraConfig.onDone}
+              onClose={() => setCameraConfig(null)}
+              showToast={showToast}
+            />
+          )}
         </div>
       );
     }
 
-    /* ==================== TAB 1: DRESSING ==================== */
+    /* ==================== TAB 1: DRESSING (STUDIO WHITE CARDS) ==================== */
     function DressingTab({ wardrobe, onAdd, onEdit, onDelete }) {
       const [category, setCategory] = useState('Tout');
       const [query, setQuery] = useState('');
@@ -713,11 +880,10 @@
 
       return (
         <div className="space-y-4">
-          {/* Top Action Row */}
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-lg font-semibold tracking-tight">Mon Dressing</h1>
-              <p className="text-xs text-[#8E9B93]">{wardrobe.length} pièce{wardrobe.length > 1 ? 's' : ''} référencée{wardrobe.length > 1 ? 's' : ''}</p>
+              <p className="text-xs text-[#8E9B93]">{wardrobe.length} pièce{wardrobe.length > 1 ? 's' : ''} · Studio Blanc</p>
             </div>
             <button
               onClick={onAdd}
@@ -728,19 +894,17 @@
             </button>
           </div>
 
-          {/* Search */}
           <div className="relative">
             <Icon name="search" className="w-4 h-4 text-[#7E8C84] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher une marque, pièce, couleur..."
+              placeholder="Rechercher marque, pièce, couleur..."
               className="w-full bg-surface border border-borderline rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#6D7A72] focus:outline-none focus:border-forest-light"
             />
           </div>
 
-          {/* Category Pills */}
           <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
             {CATEGORIES.map(cat => (
               <button
@@ -749,7 +913,7 @@
                 className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
                   category === cat
                     ? 'bg-white text-obsidian border-white'
-                    : 'bg-surface text-[#A4B0A9] border-borderline hover:border-[#3A463F]'
+                    : 'bg-surface text-[#A4B0A9] border-borderline'
                 }`}
               >
                 {cat}
@@ -757,15 +921,11 @@
             ))}
           </div>
 
-          {/* Grid */}
           {filtered.length === 0 ? (
             <div className="bg-surface border border-dashed border-borderline rounded-2xl p-8 text-center">
-              <p className="text-sm text-[#A4B0A9] mb-3">Aucune pièce dans cette catégorie.</p>
-              <button
-                onClick={onAdd}
-                className="text-xs font-semibold text-forest-glow underline underline-offset-4"
-              >
-                + Ajouter ta première pièce
+              <p className="text-sm text-[#A4B0A9] mb-3">Aucune pièce trouvée.</p>
+              <button onClick={onAdd} className="text-xs font-semibold text-forest-glow underline underline-offset-4">
+                + Ajouter une pièce
               </button>
             </div>
           ) : (
@@ -777,28 +937,36 @@
                   <div
                     key={item.id}
                     onClick={() => onEdit(item)}
-                    className="bg-card border border-borderline rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-forest-light/60 transition group"
+                    className="bg-card border border-borderline rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-forest-light/60 transition"
                   >
-                    <div className="relative aspect-[4/5] bg-surface overflow-hidden">
+                    {/* STUDIO WHITE CANVAS FOR GARMENTS */}
+                    <div className="relative aspect-[4/5] bg-studio overflow-hidden flex items-center justify-center p-2">
                       {imgSrc ? (
-                        <img src={imgSrc} alt={item.name} className="w-full h-full object-cover" />
+                        <img
+                          src={imgSrc}
+                          alt={item.name}
+                          className={`w-full h-full ${item.isCutout ? 'object-contain cutout-shadow' : 'object-cover rounded-xl'}`}
+                        />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#58655E] text-xs">
-                          Sans photo
-                        </div>
+                        <span className="text-neutral-400 text-xs">Sans photo</span>
                       )}
                       {item.backImg && (
                         <button
                           onClick={(e) => toggleFlip(item.id, e)}
-                          className="absolute bottom-2 right-2 bg-obsidian/85 backdrop-blur-sm text-white text-[10px] font-medium px-2 py-1 rounded-full border border-white/15 flex items-center gap-1"
+                          className="absolute bottom-2 right-2 bg-obsidian/85 text-white text-[10px] font-medium px-2 py-1 rounded-full flex items-center gap-1 shadow"
                         >
                           <Icon name="rotate" className="w-3 h-3 text-forest-glow" />
                           {isFlipped ? 'Face' : 'Dos'}
                         </button>
                       )}
                       {item.size && (
-                        <span className="absolute top-2 left-2 bg-obsidian/80 backdrop-blur-sm text-[10px] font-semibold px-2 py-0.5 rounded-md border border-white/10">
+                        <span className="absolute top-2 left-2 bg-obsidian/85 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">
                           {item.size}
+                        </span>
+                      )}
+                      {item.isCutout && (
+                        <span className="absolute top-2 right-2 bg-white/90 text-obsidian text-[9px] font-bold px-1.5 py-0.5 rounded border border-neutral-200">
+                          CUT
                         </span>
                       )}
                     </div>
@@ -815,7 +983,6 @@
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
                               className="text-[#8E9B93] hover:text-white p-0.5"
-                              title="Voir sur le site de la marque"
                             >
                               <Icon name="link" className="w-3 h-3" />
                             </a>
@@ -832,7 +999,6 @@
                             if (window.confirm(`Supprimer "${item.name}" ?`)) onDelete(item.id);
                           }}
                           className="text-[#6D7A72] hover:text-red-400 p-1"
-                          aria-label="Supprimer"
                         >
                           <Icon name="trash" className="w-3.5 h-3.5" />
                         </button>
@@ -847,58 +1013,59 @@
       );
     }
 
-    /* ==================== ITEM ADD / EDIT MODAL ==================== */
-    function ItemFormModal({ initialItem, apiKey, aiModel, onClose, onSave, onOpenSettings, showToast }) {
+    /* ==================== ITEM FORM MODAL (CAMERA + CUT-OUT + AI) ==================== */
+    function ItemFormModal({ initialItem, apiKey, aiModel, openCamera, onClose, onSave, onOpenSettings, showToast }) {
       const [form, setForm] = useState(initialItem || {
-        name: '',
-        brand: '',
-        size: '',
-        category: 'Hauts',
-        color: '',
-        material: '',
-        seasons: ['Printemps', 'Automne'],
-        url: '',
-        frontImg: '',
-        backImg: ''
+        name: '', brand: '', size: '', category: 'Hauts', color: '', material: '',
+        seasons: ['Printemps', 'Automne'], url: '', frontImg: '', backImg: '', isCutout: false
       });
+      const [rawFront, setRawFront] = useState(initialItem?.frontImg || '');
+      const [tolerance, setTolerance] = useState(38);
+      const [cutting, setCutting] = useState(false);
       const [analyzing, setAnalyzing] = useState(false);
 
-      const handlePhoto = async (side, e) => {
+      const handleGalleryFile = async (side, e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          const compressed = await compressImage(file, 640, 0.72);
-          setForm(prev => ({ ...prev, [side]: compressed }));
+          const compressed = await compressImage(file, 640, 0.78);
+          if (side === 'frontImg') setRawFront(compressed);
+          setForm(prev => ({ ...prev, [side]: compressed, ...(side === 'frontImg' ? { isCutout: false } : {}) }));
         } catch {
           showToast("Impossible de lire cette image", "error");
         }
       };
 
-      const toggleSeason = (s) => {
-        setForm(prev => {
-          const exists = prev.seasons.includes(s);
-          return {
-            ...prev,
-            seasons: exists ? prev.seasons.filter(x => x !== s) : [...prev.seasons, s]
-          };
-        });
+      const handleCameraCapture = (side) => {
+        openCamera((dataUrl) => {
+          if (side === 'frontImg') setRawFront(dataUrl);
+          setForm(prev => ({ ...prev, [side]: dataUrl, ...(side === 'frontImg' ? { isCutout: false } : {}) }));
+        }, 'environment');
+      };
+
+      const applyCutout = async (tol = tolerance) => {
+        const src = rawFront || form.frontImg;
+        if (!src) { showToast("Ajoute d'abord la photo Avant", "error"); return; }
+        setCutting(true);
+        try {
+          const png = await removeBackgroundCutout(src, tol);
+          setForm(prev => ({ ...prev, frontImg: png, isCutout: true }));
+          showToast("Fond détouré (Cut-out appliqué)");
+        } catch {
+          showToast("Erreur lors du détourage", "error");
+        } finally {
+          setCutting(false);
+        }
       };
 
       const handleAiAnalyze = async () => {
-        if (!form.frontImg) {
-          showToast("Ajoute d'abord la photo Avant pour l'analyse IA", "error");
-          return;
-        }
-        if (!apiKey) {
-          showToast("Configure ta clé Gemini gratuite dans Réglages", "error");
-          onOpenSettings();
-          return;
-        }
+        if (!form.frontImg) { showToast("Ajoute d'abord la photo Avant", "error"); return; }
+        if (!apiKey) { showToast("Configure ta clé Gemini gratuite dans Réglages", "error"); onOpenSettings(); return; }
         setAnalyzing(true);
         try {
-          const prompt = `Analyse cette photo de vêtement/accessoire et renvoie STRICTEMENT un objet JSON avec ces clés:
+          const prompt = `Analyse cette photo de vêtement/accessoire et renvoie STRICTEMENT un objet JSON :
 {
-  "name": "nom court et stylé de la pièce en français",
+  "name": "nom court et stylé en français",
   "category": "une parmi: Hauts, Bas, Manteaux & Vestes, Chaussures, Bijoux, Sacs & Accessoires",
   "color": "couleur principale précise en français",
   "material": "matière estimée en français",
@@ -916,19 +1083,17 @@
           }));
           showToast("Fiche remplie par l'IA !");
         } catch (err) {
-          showToast(err.message || "Erreur lors de l'analyse IA", "error");
+          showToast(err.message || "Erreur IA", "error");
         } finally {
           setAnalyzing(false);
         }
       };
 
-      const submit = (e) => {
-        e.preventDefault();
-        if (!form.name.trim()) {
-          showToast("Indique au moins le nom de la pièce", "error");
-          return;
-        }
-        onSave(form);
+      const toggleSeason = (s) => {
+        setForm(prev => ({
+          ...prev,
+          seasons: prev.seasons.includes(s) ? prev.seasons.filter(x => x !== s) : [...prev.seasons, s]
+        }));
       };
 
       return (
@@ -936,156 +1101,112 @@
           <div className="bg-surface border-t sm:border border-borderline w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold">{initialItem ? 'Modifier la pièce' : 'Nouvelle pièce'}</h2>
-              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93] hover:text-white">
-                <Icon name="x" className="w-4 h-4" />
-              </button>
+              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93]"><Icon name="x" className="w-4 h-4" /></button>
             </div>
 
-            {/* Front & Back Photo Uploads */}
+            {/* Front & Back Studio Previews with Camera + Gallery buttons */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { side: 'frontImg', label: 'Photo Avant *' },
-                { side: 'backImg', label: 'Photo Arrière' }
+                { side: 'frontImg', label: 'Avant *' },
+                { side: 'backImg', label: 'Arrière' }
               ].map(({ side, label }) => (
-                <label key={side} className="relative aspect-[4/5] rounded-2xl border border-dashed border-borderline bg-card overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-forest-light transition">
-                  {form[side] ? (
-                    <>
-                      <img src={form[side]} alt={label} className="w-full h-full object-cover" />
-                      <span className="absolute bottom-2 left-2 bg-obsidian/80 text-[10px] px-2 py-0.5 rounded-full">
-                        {label.replace(' *', '')}
-                      </span>
-                    </>
-                  ) : (
-                    <div className="text-center p-3">
-                      <Icon name="camera" className="w-6 h-6 text-forest-glow mx-auto mb-1.5" />
-                      <span className="text-xs font-medium text-[#C8D3CD] block">{label}</span>
-                      <span className="text-[10px] text-[#6D7A72]">Caméra ou Galerie</span>
-                    </div>
-                  )}
-                  <input type="file" accept="image/*" onChange={(e) => handlePhoto(side, e)} className="hidden" />
-                </label>
+                <div key={side} className="space-y-1.5">
+                  <div className="relative aspect-[4/5] rounded-2xl bg-studio border border-borderline overflow-hidden flex items-center justify-center p-2">
+                    {form[side] ? (
+                      <img src={form[side]} alt={label} className={`w-full h-full ${form.isCutout && side === 'frontImg' ? 'object-contain cutout-shadow' : 'object-cover rounded-xl'}`} />
+                    ) : (
+                      <span className="text-[11px] font-medium text-neutral-500">{label}</span>
+                    )}
+                    <span className="absolute top-1.5 left-1.5 bg-obsidian/80 text-white text-[9px] px-2 py-0.5 rounded-full">{label}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleCameraCapture(side)}
+                      className="py-1.5 rounded-xl bg-forest/40 border border-forest-light/40 text-[10px] font-semibold text-white flex items-center justify-center gap-1"
+                    >
+                      <Icon name="camera" className="w-3 h-3 text-forest-glow" />
+                      Caméra
+                    </button>
+                    <label className="py-1.5 rounded-xl bg-card border border-borderline text-[10px] font-medium text-[#C8D3CD] flex items-center justify-center gap-1 cursor-pointer">
+                      <Icon name="image" className="w-3 h-3" />
+                      Galerie
+                      <input type="file" accept="image/*" onChange={(e) => handleGalleryFile(side, e)} className="hidden" />
+                    </label>
+                  </div>
+                </div>
               ))}
             </div>
 
-            {/* AI Auto-Fill Button */}
+            {/* Cut-out Background Removal Bar */}
+            {form.frontImg && (
+              <div className="bg-card border border-borderline rounded-2xl p-3 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => applyCutout(tolerance)}
+                    disabled={cutting}
+                    className="flex-1 py-2 px-3 rounded-xl bg-white text-obsidian text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  >
+                    <Icon name="scissors" className="w-3.5 h-3.5" />
+                    {cutting ? 'Détourage...' : 'Détourer le fond (Cut-out)'}
+                  </button>
+                  {form.isCutout && rawFront && (
+                    <button
+                      type="button"
+                      onClick={() => setForm(prev => ({ ...prev, frontImg: rawFront, isCutout: false }))}
+                      className="py-2 px-2.5 rounded-xl bg-surface border border-borderline text-[11px] text-[#8E9B93]"
+                    >
+                      Original
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 text-[10px] text-[#8E9B93]">
+                  <span>Précision</span>
+                  <input
+                    type="range" min="15" max="75" value={tolerance}
+                    onChange={(e) => setTolerance(Number(e.target.value))}
+                    className="flex-1 rak-slider"
+                  />
+                  <span>{tolerance}</span>
+                </div>
+              </div>
+            )}
+
+            {/* AI Auto-Fill */}
             <button
               type="button"
               onClick={handleAiAnalyze}
               disabled={analyzing}
-              className="w-full py-2.5 rounded-xl bg-forest/30 border border-forest-light/50 text-xs font-semibold text-forest-glow flex items-center justify-center gap-2 hover:bg-forest/50 transition disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-forest/30 border border-forest-light/50 text-xs font-semibold text-forest-glow flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Icon name="sparkles" className="w-4 h-4" />
-              {analyzing ? 'Analyse IA en cours...' : 'Auto-remplir avec l’IA (photo Avant)'}
+              {analyzing ? 'Analyse IA...' : 'Auto-remplir avec l’IA (photo Avant)'}
             </button>
 
-            <form onSubmit={submit} className="space-y-3">
+            <form onSubmit={(e) => { e.preventDefault(); if (!form.name.trim()) return showToast("Indique le nom de la pièce", "error"); onSave(form); }} className="space-y-3">
               <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[11px] text-[#8E9B93] mb-1 block">Marque</label>
-                  <input
-                    type="text"
-                    value={form.brand}
-                    onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                    placeholder="COS, Carhartt, Nike..."
-                    className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                  />
-                </div>
-                <div>
-                  <label className="text-[11px] text-[#8E9B93] mb-1 block">Taille</label>
-                  <input
-                    type="text"
-                    value={form.size}
-                    onChange={(e) => setForm({ ...form, size: e.target.value })}
-                    placeholder="S, M, 40, 54..."
-                    className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                  />
-                </div>
+                <input type="text" value={form.brand} onChange={e => setForm({ ...form, brand: e.target.value })} placeholder="Marque (COS, Nike...)" className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
+                <input type="text" value={form.size} onChange={e => setForm({ ...form, size: e.target.value })} placeholder="Taille (S, M, 40...)" className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
               </div>
-
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Nom / Modèle *</label>
-                <input
-                  type="text"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Ex: Veste Detroit Vert Forêt"
-                  className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                />
-              </div>
-
+              <input type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Nom / Modèle *" className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
               <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[11px] text-[#8E9B93] mb-1 block">Catégorie</label>
-                  <select
-                    value={form.category}
-                    onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                  >
-                    {CATEGORIES.filter(c => c !== 'Tout').map(c => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[11px] text-[#8E9B93] mb-1 block">Couleur</label>
-                  <input
-                    type="text"
-                    value={form.color}
-                    onChange={(e) => setForm({ ...form, color: e.target.value })}
-                    placeholder="Noir, Vert forêt..."
-                    className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                  />
-                </div>
+                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                  {CATEGORIES.filter(c => c !== 'Tout').map(c => <option key={c} value={c}>{c}</option>)}
+                </select>
+                <input type="text" value={form.color} onChange={e => setForm({ ...form, color: e.target.value })} placeholder="Couleur" className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
               </div>
-
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Matière</label>
-                <input
-                  type="text"
-                  value={form.material}
-                  onChange={(e) => setForm({ ...form, material: e.target.value })}
-                  placeholder="Coton épais, Laine, Cuir, Argent..."
-                  className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                />
+              <input type="text" value={form.material} onChange={e => setForm({ ...form, material: e.target.value })} placeholder="Matière (Cuir, Laine, Coton...)" className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
+              <div className="flex flex-wrap gap-1.5">
+                {SEASONS_LIST.map(s => (
+                  <button type="button" key={s} onClick={() => toggleSeason(s)} className={`px-3 py-1 rounded-full text-xs border ${form.seasons.includes(s) ? 'bg-forest border-forest-light text-white' : 'bg-card border-borderline text-[#8E9B93]'}`}>
+                    {s}
+                  </button>
+                ))}
               </div>
-
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Saisons</label>
-                <div className="flex flex-wrap gap-1.5">
-                  {SEASONS_LIST.map(s => {
-                    const active = form.seasons.includes(s);
-                    return (
-                      <button
-                        type="button"
-                        key={s}
-                        onClick={() => toggleSeason(s)}
-                        className={`px-3 py-1 rounded-full text-xs border transition ${
-                          active ? 'bg-forest border-forest-light text-white' : 'bg-card border-borderline text-[#8E9B93]'
-                        }`}
-                      >
-                        {s}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Lien produit (URL de la marque)</label>
-                <input
-                  type="url"
-                  value={form.url}
-                  onChange={(e) => setForm({ ...form, url: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-forest-light"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-white text-obsidian font-semibold text-sm hover:bg-[#E5ECE8] transition mt-2"
-              >
-                {initialItem ? 'Enregistrer les modifications' : 'Ajouter à mon dressing'}
+              <input type="url" value={form.url} onChange={e => setForm({ ...form, url: e.target.value })} placeholder="Lien produit (https://...)" className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-forest-light" />
+              <button type="submit" className="w-full py-3 rounded-xl bg-white text-obsidian font-semibold text-sm">
+                {initialItem ? 'Enregistrer' : 'Ajouter à mon dressing'}
               </button>
             </form>
           </div>
@@ -1093,24 +1214,26 @@
       );
     }
 
-    /* ==================== TAB 2: MOI 360° ==================== */
-    function Moi360Tab({ myPhotos, setMyPhotos, profileNotes, setProfileNotes, showToast }) {
+    /* ==================== TAB 2: MOI 360° (STUDIO WHITE + CAMERA) ==================== */
+    function Moi360Tab({ myPhotos, setMyPhotos, profileNotes, setProfileNotes, openCamera, showToast }) {
       const [angleIdx, setAngleIdx] = useState(0);
       const touchStartX = useRef(null);
-
       const currentAngle = ANGLES_360[angleIdx];
       const currentImg = myPhotos[currentAngle.key];
 
-      const handleUpload = async (key, e) => {
+      const handleGallery = async (key, e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        try {
-          const compressed = await compressImage(file, 720, 0.75);
-          setMyPhotos(prev => ({ ...prev, [key]: compressed }));
+        const compressed = await compressImage(file, 720, 0.78);
+        setMyPhotos(prev => ({ ...prev, [key]: compressed }));
+        showToast(`Photo "${ANGLES_360.find(a => a.key === key)?.label}" enregistrée`);
+      };
+
+      const handleCam = (key) => {
+        openCamera((dataUrl) => {
+          setMyPhotos(prev => ({ ...prev, [key]: dataUrl }));
           showToast(`Photo "${ANGLES_360.find(a => a.key === key)?.label}" enregistrée`);
-        } catch {
-          showToast("Erreur lors du chargement de la photo", "error");
-        }
+        }, 'user');
       };
 
       const onTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
@@ -1118,8 +1241,7 @@
         if (touchStartX.current === null) return;
         const diff = e.changedTouches[0].clientX - touchStartX.current;
         if (Math.abs(diff) > 35) {
-          if (diff < 0) setAngleIdx(prev => (prev + 1) % 4);
-          else setAngleIdx(prev => (prev + 3) % 4);
+          setAngleIdx(prev => diff < 0 ? (prev + 1) % 4 : (prev + 3) % 4);
         }
         touchStartX.current = null;
       };
@@ -1128,88 +1250,84 @@
         <div className="space-y-4">
           <div>
             <h1 className="text-lg font-semibold tracking-tight">Moi 360°</h1>
-            <p className="text-xs text-[#8E9B93]">Ajoute tes 4 angles + buste. Glisse ton doigt pour tourner autour de ta silhouette.</p>
+            <p className="text-xs text-[#8E9B93]">Fond blanc studio · Glisse ton doigt pour tourner autour de ta silhouette.</p>
           </div>
 
-          {/* Interactive 360 Viewer */}
+          {/* STUDIO WHITE 360 VIEWER */}
           <div
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
-            className="relative aspect-[3/4] bg-card border border-borderline rounded-3xl overflow-hidden flex flex-col items-center justify-center select-none"
+            className="relative aspect-[3/4] bg-studio border border-borderline rounded-3xl overflow-hidden flex flex-col items-center justify-center select-none"
           >
             {currentImg ? (
-              <img src={currentImg} alt={currentAngle.label} className="w-full h-full object-cover" />
+              <img src={currentImg} alt={currentAngle.label} className="w-full h-full object-contain" />
             ) : (
               <div className="text-center p-6 space-y-2">
-                <div className="w-16 h-16 rounded-full bg-surface border border-borderline flex items-center justify-center mx-auto">
-                  <Icon name="user360" className="w-8 h-8 text-forest-glow" />
+                <div className="w-16 h-16 rounded-full bg-white border border-neutral-200 flex items-center justify-center mx-auto shadow-sm">
+                  <Icon name="user360" className="w-8 h-8 text-forest" />
                 </div>
-                <p className="text-sm font-medium text-white">Angle : {currentAngle.label} ({currentAngle.deg})</p>
-                <p className="text-xs text-[#8E9B93] max-w-[220px] mx-auto">
-                  Prends une photo en pied bien éclairée pour visualiser tes tenues sur ta vraie silhouette.
+                <p className="text-sm font-semibold text-neutral-900">Angle : {currentAngle.label} ({currentAngle.deg})</p>
+                <p className="text-xs text-neutral-500 max-w-[220px] mx-auto">
+                  Prends une photo en pied bien éclairée pour tes aperçus tenues.
                 </p>
               </div>
             )}
 
-            {/* Angle Badge */}
-            <div className="absolute top-3 left-3 bg-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-xs font-medium flex items-center gap-1.5">
+            <div className="absolute top-3 left-3 bg-obsidian/85 text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-forest-glow" />
               {currentAngle.label} · {currentAngle.deg}
             </div>
 
-            {/* Upload / Replace Button */}
-            <label className="absolute bottom-3 right-3 bg-forest hover:bg-forest-mid text-white text-xs font-semibold px-3.5 py-2 rounded-full border border-forest-light/40 cursor-pointer flex items-center gap-1.5 shadow-lg">
-              <Icon name="camera" className="w-3.5 h-3.5" />
-              {currentImg ? 'Remplacer' : 'Ajouter photo'}
-              <input type="file" accept="image/*" onChange={(e) => handleUpload(currentAngle.key, e)} className="hidden" />
-            </label>
+            <div className="absolute bottom-3 right-3 flex gap-2">
+              <button
+                onClick={() => handleCam(currentAngle.key)}
+                className="bg-forest hover:bg-forest-mid text-white text-xs font-semibold px-3 py-2 rounded-full border border-forest-light/40 flex items-center gap-1.5 shadow-lg"
+              >
+                <Icon name="camera" className="w-3.5 h-3.5" />
+                Caméra
+              </button>
+              <label className="bg-obsidian/85 text-white text-xs font-semibold px-3 py-2 rounded-full cursor-pointer flex items-center gap-1.5 shadow-lg">
+                <Icon name="image" className="w-3.5 h-3.5" />
+                Galerie
+                <input type="file" accept="image/*" onChange={(e) => handleGallery(currentAngle.key, e)} className="hidden" />
+              </label>
+            </div>
           </div>
 
-          {/* 360° Rotation Slider */}
           <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between text-[11px] text-[#8E9B93]">
               <span>Rotation 360°</span>
               <span className="text-forest-glow font-medium">{currentAngle.label} ({currentAngle.deg})</span>
             </div>
             <input
-              type="range"
-              min="0"
-              max="3"
-              step="1"
+              type="range" min="0" max="3" step="1"
               value={angleIdx > 3 ? 0 : angleIdx}
               onChange={(e) => setAngleIdx(Number(e.target.value))}
-              className="w-full cloz-slider"
+              className="w-full rak-slider"
             />
             <div className="grid grid-cols-5 gap-1.5">
-              {ANGLES_360.map((a, idx) => {
-                const hasImg = !!myPhotos[a.key];
-                const active = angleIdx === idx;
-                return (
-                  <button
-                    key={a.key}
-                    onClick={() => setAngleIdx(idx)}
-                    className={`py-2 px-1 rounded-xl text-[10px] font-medium border transition flex flex-col items-center gap-1 ${
-                      active
-                        ? 'bg-forest border-forest-light text-white'
-                        : 'bg-card border-borderline text-[#9BA8A0]'
-                    }`}
-                  >
-                    <span>{a.label}</span>
-                    <span className={`w-1.5 h-1.5 rounded-full ${hasImg ? 'bg-forest-glow' : 'bg-[#35403A]'}`} />
-                  </button>
-                );
-              })}
+              {ANGLES_360.map((a, idx) => (
+                <button
+                  key={a.key}
+                  onClick={() => setAngleIdx(idx)}
+                  className={`py-2 px-1 rounded-xl text-[10px] font-medium border flex flex-col items-center gap-1 ${
+                    angleIdx === idx ? 'bg-forest border-forest-light text-white' : 'bg-card border-borderline text-[#9BA8A0]'
+                  }`}
+                >
+                  <span>{a.label}</span>
+                  <span className={`w-1.5 h-1.5 rounded-full ${myPhotos[a.key] ? 'bg-forest-glow' : 'bg-[#35403A]'}`} />
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Fit & Morphology Preferences */}
           <div className="bg-surface border border-borderline rounded-2xl p-4 space-y-2">
-            <label className="text-xs font-semibold text-white block">Préférences de coupes & silhouette (optionnel)</label>
+            <label className="text-xs font-semibold text-white block">Préférences de coupes & silhouette</label>
             <textarea
               rows="2"
               value={profileNotes}
               onChange={(e) => setProfileNotes(e.target.value)}
-              placeholder="Ex: J'aime les pantalons larges, les vestes structurées, les tons sombres et minimalistes..."
+              placeholder="Ex: Pantalons larges, vestes en cuir ou structurées, tons sombres..."
               className="w-full bg-card border border-borderline rounded-xl p-3 text-xs text-white placeholder-[#6D7A72] focus:outline-none focus:border-forest-light"
             />
           </div>
@@ -1217,117 +1335,422 @@
       );
     }
 
-    /* ==================== TAB 3: STYLISTE IA ==================== */
-    function StylisteTab({
-      wardrobe, styleIcons, setStyleIcons, selectedAesthetics, setSelectedAesthetics,
+    /* ==================== TAB 3: MOODBOARD CUT-OUT & COPIE DE LOOK ==================== */
+    function MoodboardTab({
+      wardrobe, moodboardPins, setMoodboardPins, selectedTrends, setSelectedTrends,
       apiKey, aiModel, onOpenSettings, onSaveLook, onPreview360, showToast
     }) {
+      const [boardBg, setBoardBg] = useState('white'); // 'white' | 'black'
+      const [trendBoard, setTrendBoard] = useState(null);
+      const [loadingTrend, setLoadingTrend] = useState(false);
+      const [copyResult, setCopyResult] = useState(null);
+      const [copyingId, setCopyingId] = useState(null);
+
+      const toggleTrend = (t) => {
+        setSelectedTrends(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]);
+      };
+
+      const handleUploadPin = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImage(file, 580, 0.78);
+          const newPin = {
+            id: 'pin-' + Date.now(),
+            img: compressed,
+            rawImg: compressed,
+            isCutout: false,
+            label: 'Inspiration'
+          };
+          setMoodboardPins(prev => [newPin, ...prev]);
+          showToast("Capture ajoutée au Moodboard !");
+        } catch {
+          showToast("Erreur lors de l'import", "error");
+        }
+      };
+
+      const cutoutPin = async (pin) => {
+        try {
+          const png = await removeBackgroundCutout(pin.rawImg || pin.img, 40);
+          setMoodboardPins(prev => prev.map(p => p.id === pin.id ? { ...p, img: png, isCutout: true } : p));
+          showToast("Effet Cut-out appliqué !");
+        } catch {
+          showToast("Impossible de détourer cette image", "error");
+        }
+      };
+
+      // Mode Copie de Look : screenshot -> outfit from user's wardrobe
+      const handleCopyLook = async (pin) => {
+        if (wardrobe.length < 2) { showToast("Ajoute au moins 2 pièces dans ton dressing", "error"); return; }
+        if (!apiKey) {
+          showToast("Ajoute ta clé Gemini gratuite dans Réglages pour le mode Copie de Look", "error");
+          onOpenSettings();
+          return;
+        }
+        setCopyingId(pin.id);
+        setCopyResult(null);
+        try {
+          const catalog = wardrobe.map(i => ({ id: i.id, name: i.name, brand: i.brand, category: i.category, color: i.color, material: i.material }));
+          const prompt = `Tu es le styliste IA de Rak.
+L'utilisateur t'envoie une photo d'inspiration (capture d'écran d'un look qui lui plaît).
+Analyse visuellement cette photo (silhouettes, couleurs, layering, style, chaussures, accessoires) et recrée le look le plus proche possible en utilisant UNIQUEMENT des pièces du dressing ci-dessous.
+Dressing (JSON): ${JSON.stringify(catalog)}
+
+Renvoie STRICTEMENT un JSON :
+{
+  "title": "Titre court du look recréé",
+  "itemIds": ["liste des id choisis"],
+  "vibe": "Analyse courte du look de la capture et comment tes pièces le traduisent",
+  "tips": "Comment porter/styliser tes pièces pour retrouver exactement la même allure",
+  "missingPiece": "1 seule pièce clé éventuelle qui te rapprocherait encore plus de l'inspiration (ou vide si complet)",
+  "angleNotes": { "front": "Rendu face", "side": "Rendu profil", "back": "Rendu dos" }
+}`;
+          const raw = await callGeminiAPI({ apiKey, model: aiModel, prompt, imageDataUrl: pin.rawImg || pin.img, expectJson: true });
+          const parsed = JSON.parse(raw);
+          setCopyResult({ ...parsed, sourcePin: pin.img, occasion: 'Copie de Look', weather: 'Inspiration' });
+        } catch (err) {
+          showToast(err.message || "Erreur IA", "error");
+        } finally {
+          setCopyingId(null);
+        }
+      };
+
+      // Proactive Trend Moodboard Generator
+      const generateTrendMoodboard = async () => {
+        if (selectedTrends.length === 0) { showToast("Coche au moins une tendance", "error"); return; }
+        setLoadingTrend(true);
+        try {
+          if (!apiKey) {
+            // Instant local collage from user's wardrobe + pins
+            setTrendBoard({
+              title: selectedTrends.slice(0, 2).join(' × '),
+              summary: "Planche cut-out générée en mode local à partir de tes pièces et inspirations. Ajoute ta clé Gemini dans Réglages pour activer le décryptage tendances IA en direct.",
+              itemIds: wardrobe.slice(0, 6).map(w => w.id),
+              keyRules: [
+                "Superpose des volumes amples avec une pièce structurée (cuir, blazer ou workwear).",
+                "Mélange les textures mates et brillantes (coton épais, cuir, nylon, argent)."
+              ]
+            });
+            return;
+          }
+          const catalog = wardrobe.map(i => ({ id: i.id, name: i.name, brand: i.brand, category: i.category, color: i.color, material: i.material }));
+          const prompt = `Tu es directeur artistique mode pour l'app Rak.
+Tendances cochées par l'utilisateur : ${selectedTrends.join(', ')}.
+Dressing actuel : ${JSON.stringify(catalog)}
+
+Crée un Moodboard éditorial proactif pour 2026 qui croise ces tendances avec son dressing.
+Renvoie STRICTEMENT un JSON :
+{
+  "title": "Titre punchy de planche Lookbook (3-4 mots max)",
+  "summary": "2 phrases sur la direction stylistique actuelle de ces tendances",
+  "itemIds": ["4 à 6 id de pièces du dressing qui collent le mieux à ce moodboard"],
+  "keyRules": ["3 règles concrètes de styling / layering pour ce moodboard"]
+}`;
+          const raw = await callGeminiAPI({ apiKey, model: aiModel, prompt, expectJson: true });
+          setTrendBoard(JSON.parse(raw));
+        } catch (err) {
+          showToast(err.message || "Erreur IA", "error");
+        } finally {
+          setLoadingTrend(false);
+        }
+      };
+
+      // Build collage tiles (mix of selected wardrobe pieces + user pins)
+      const boardPieces = useMemo(() => {
+        const wList = trendBoard
+          ? (trendBoard.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean)
+          : wardrobe.slice(0, 6);
+        return [
+          ...moodboardPins.slice(0, 4).map(p => ({ id: p.id, img: p.img, label: 'Inspi', isPin: true, isCutout: p.isCutout })),
+          ...wList.map(w => ({ id: w.id, img: w.frontImg, label: w.brand || w.name, isPin: false, isCutout: w.isCutout }))
+        ];
+      }, [trendBoard, wardrobe, moodboardPins]);
+
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-lg font-semibold tracking-tight">Moodboard Cut-out</h1>
+              <p className="text-xs text-[#8E9B93]">Tendances proactives & Copie de Look</p>
+            </div>
+            <label className="bg-forest hover:bg-forest-mid text-white text-xs font-semibold px-3 py-2 rounded-full border border-forest-light/40 cursor-pointer flex items-center gap-1.5">
+              <Icon name="plus" className="w-3.5 h-3.5" />
+              Capture
+              <input type="file" accept="image/*" onChange={handleUploadPin} className="hidden" />
+            </label>
+          </div>
+
+          {/* Trend Checkboxes */}
+          <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold">Tes tendances cochées</span>
+              <span className="text-[10px] text-forest-glow">{selectedTrends.length} active{selectedTrends.length > 1 ? 's' : ''}</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {TREND_STYLES.map(t => {
+                const active = selectedTrends.includes(t);
+                return (
+                  <button
+                    key={t}
+                    onClick={() => toggleTrend(t)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] border transition ${
+                      active ? 'bg-forest border-forest-light text-white font-medium' : 'bg-card border-borderline text-[#8E9B93]'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              onClick={generateTrendMoodboard}
+              disabled={loadingTrend}
+              className="w-full py-2.5 rounded-xl bg-white text-obsidian text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50"
+            >
+              <Icon name="sparkles" className="w-4 h-4 text-forest" />
+              {loadingTrend ? 'Création de la planche...' : 'Générer mon Moodboard Tendances'}
+            </button>
+          </div>
+
+          {/* CUT-OUT COLLAGE BOARD (STUDIO WHITE / OBSIDIAN BLACK TOGGLE) */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[11px] uppercase tracking-widest text-[#8E9B93] font-semibold">
+                {trendBoard ? trendBoard.title : 'Planche Lookbook'}
+              </span>
+              <div className="flex items-center bg-surface border border-borderline rounded-full p-0.5 text-[10px]">
+                <button
+                  onClick={() => setBoardBg('white')}
+                  className={`px-2.5 py-1 rounded-full transition ${boardBg === 'white' ? 'bg-white text-obsidian font-semibold' : 'text-[#8E9B93]'}`}
+                >
+                  Blanc
+                </button>
+                <button
+                  onClick={() => setBoardBg('black')}
+                  className={`px-2.5 py-1 rounded-full transition ${boardBg === 'black' ? 'bg-obsidian text-white font-semibold' : 'text-[#8E9B93]'}`}
+                >
+                  Noir
+                </button>
+              </div>
+            </div>
+
+            <div className={`rounded-3xl p-4 border transition-colors ${
+              boardBg === 'white' ? 'bg-studio border-neutral-200 text-neutral-900' : 'bg-[#050606] border-borderline text-white'
+            }`}>
+              {/* Dense Cut-out Collage Grid */}
+              <div className="grid grid-cols-3 gap-2 items-center">
+                {boardPieces.map((piece, idx) => (
+                  <div
+                    key={piece.id + '-' + idx}
+                    className={`relative flex items-center justify-center p-1 ${idx % 3 === 1 ? '-translate-y-1.5 scale-105 z-10' : ''} ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
+                  >
+                    <img
+                      src={piece.img}
+                      alt={piece.label}
+                      className={`w-full aspect-[3/4] object-contain ${
+                        boardBg === 'black' ? 'cutout-sticker-dark' : 'cutout-shadow'
+                      } ${!piece.isCutout ? 'rounded-xl object-cover' : ''}`}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-3 pt-2.5 border-t border-current/10 flex items-center justify-between">
+                <span className="rak-wordmark text-xl">
+                  Rak<span className="text-forest-light">.</span>
+                </span>
+                <span className="text-[10px] uppercase tracking-widest opacity-60">
+                  {selectedTrends.slice(0, 2).join(' · ') || 'LOOKBOOK'}
+                </span>
+              </div>
+            </div>
+
+            {trendBoard && (
+              <div className="bg-card border border-forest-light/40 rounded-2xl p-3.5 space-y-2">
+                <p className="text-xs text-[#D6E0DA] leading-relaxed">{trendBoard.summary}</p>
+                {trendBoard.keyRules?.length > 0 && (
+                  <ul className="space-y-1">
+                    {trendBoard.keyRules.map((r, i) => (
+                      <li key={i} className="text-[11px] text-[#A4B0A9] flex gap-1.5">
+                        <span className="text-forest-glow">•</span><span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* USER IMPORTED SCREENSHOTS -> COPY LOOK */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#C8D3CD]">
+                Mes captures d’inspiration ({moodboardPins.length})
+              </h2>
+            </div>
+
+            {moodboardPins.length === 0 ? (
+              <div className="bg-surface border border-dashed border-borderline rounded-2xl p-5 text-center space-y-1.5">
+                <p className="text-xs text-[#A4B0A9]">Importe une capture d’écran Insta / Pinterest.</p>
+                <p className="text-[11px] text-[#6D7A72]">Tu pourras la détourer en Cut-out et demander à l’IA de recréer la tenue avec ton dressing.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                {moodboardPins.map(pin => (
+                  <div key={pin.id} className="bg-card border border-borderline rounded-2xl overflow-hidden flex flex-col">
+                    <div className="relative aspect-[3/4] bg-studio p-2 flex items-center justify-center">
+                      <img src={pin.img} alt="Inspi" className={`w-full h-full ${pin.isCutout ? 'object-contain cutout-shadow' : 'object-cover rounded-xl'}`} />
+                      <button
+                        onClick={() => setMoodboardPins(prev => prev.filter(p => p.id !== pin.id))}
+                        className="absolute top-2 right-2 p-1.5 rounded-full bg-obsidian/80 text-white"
+                      >
+                        <Icon name="trash" className="w-3 h-3" />
+                      </button>
+                    </div>
+                    <div className="p-2 space-y-1.5">
+                      {!pin.isCutout && (
+                        <button
+                          onClick={() => cutoutPin(pin)}
+                          className="w-full py-1.5 rounded-lg bg-surface border border-borderline text-[10px] font-medium text-white flex items-center justify-center gap-1"
+                        >
+                          <Icon name="scissors" className="w-3 h-3 text-forest-glow" />
+                          Détourer (Cut-out)
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleCopyLook(pin)}
+                        disabled={copyingId === pin.id}
+                        className="w-full py-1.5 rounded-lg bg-forest text-white text-[10px] font-semibold flex items-center justify-center gap-1 disabled:opacity-50"
+                      >
+                        <Icon name="sparkles" className="w-3 h-3 text-forest-glow" />
+                        {copyingId === pin.id ? 'Analyse...' : 'Recréer ce look'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* COPY LOOK RESULT */}
+          {copyResult && (
+            <div className="bg-card border border-forest-light/50 rounded-3xl p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-widest text-forest-glow font-semibold">Copie de Look · Ton Dressing</span>
+                <button onClick={() => setCopyResult(null)} className="text-[#8E9B93]"><Icon name="x" className="w-4 h-4" /></button>
+              </div>
+              <h3 className="text-sm font-semibold text-white">{copyResult.title}</h3>
+              <div className="grid grid-cols-3 gap-2 bg-studio p-2.5 rounded-2xl">
+                {(copyResult.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean).map(it => (
+                  <div key={it.id} className="text-center">
+                    <img src={it.frontImg} alt={it.name} className="w-full aspect-square object-contain cutout-shadow" />
+                    <p className="text-[9px] text-neutral-800 font-semibold truncate mt-1">{it.name}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-[#D6E0DA]">{copyResult.vibe}</p>
+              <p className="text-xs text-[#A4B0A9] bg-surface p-2.5 rounded-xl border border-borderline">{copyResult.tips}</p>
+              {copyResult.missingPiece && (
+                <p className="text-[11px] text-forest-glow">Pièce bonus suggérée : {copyResult.missingPiece}</p>
+              )}
+              <div className="grid grid-cols-2 gap-2">
+                <button onClick={() => onPreview360(copyResult)} className="py-2 rounded-xl bg-surface border border-borderline text-xs font-semibold text-white">Aperçu 360°</button>
+                <button onClick={() => onSaveLook(copyResult)} className="py-2 rounded-xl bg-white text-obsidian text-xs font-semibold">Sauvegarder</button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* ==================== TAB 4: STYLISTE IA & MES LOOKS ==================== */
+    function StylisteTab({
+      wardrobe, styleIcons, setStyleIcons, selectedTrends, setSelectedTrends,
+      savedLooks, onDeleteLook, apiKey, aiModel, onOpenSettings, onSaveLook, onPreview360, showToast
+    }) {
+      const [subTab, setSubTab] = useState('composer'); // 'composer' | 'saved'
       const [occasion, setOccasion] = useState('Quotidien');
       const [weather, setWeather] = useState('Frais / Nuageux');
       const [followTrends, setFollowTrends] = useState(true);
-      const [newIconName, setNewIconName] = useState('');
-      const [newIconNote, setNewIconNote] = useState('');
-      const [showAddIcon, setShowAddIcon] = useState(false);
+      const [searchIcon, setSearchIcon] = useState('');
+      const [loadingAdn, setLoadingAdn] = useState(false);
       const [loading, setLoading] = useState(false);
       const [generatedLook, setGeneratedLook] = useState(null);
 
-      const toggleIcon = (id) => {
-        setStyleIcons(prev => prev.map(ic => ic.id === id ? { ...ic, active: !ic.active } : ic));
+      const suggestions = useMemo(() => {
+        const q = searchIcon.trim().toLowerCase();
+        if (!q) return [];
+        return CELEBRITY_SUGGESTIONS.filter(c =>
+          c.name.toLowerCase().includes(q) && !styleIcons.some(s => s.name.toLowerCase() === c.name.toLowerCase())
+        ).slice(0, 4);
+      }, [searchIcon, styleIcons]);
+
+      const addIcon = async (name, presetNote = '') => {
+        const cleanName = name.trim();
+        if (!cleanName) return;
+        let note = presetNote;
+        if (!note && apiKey) {
+          setLoadingAdn(true);
+          try {
+            note = await callGeminiAPI({
+              apiKey, model: aiModel,
+              prompt: `Résume en 1 phrase très courte (15 mots max) l'ADN vestimentaire signature de ${cleanName} (coupes, couleurs, matières, accessoires).`
+            });
+          } catch { note = 'Style signature personnalisé'; }
+          finally { setLoadingAdn(false); }
+        }
+        setStyleIcons(prev => [{ id: 'ic-' + Date.now(), name: cleanName, note: note || 'Inspiration style', active: true }, ...prev]);
+        setSearchIcon('');
+        showToast(`${cleanName} ajouté(e) à tes inspirations`);
       };
 
-      const addStyleIcon = (e) => {
-        e.preventDefault();
-        if (!newIconName.trim()) return;
-        setStyleIcons(prev => [{ id: 'ic-' + Date.now(), name: newIconName.trim(), note: newIconNote.trim(), active: true }, ...prev]);
-        setNewIconName('');
-        setNewIconNote('');
-        setShowAddIcon(false);
-      };
-
-      const toggleAesthetic = (tag) => {
-        setSelectedAesthetics(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
-      };
-
-      const generateLocalFallback = () => {
-        const pick = (cat) => {
-          const list = wardrobe.filter(i => i.category === cat);
-          return list.length ? list[Math.floor(Math.random() * list.length)] : null;
-        };
-        const chosen = [
-          pick('Hauts'),
-          pick('Bas'),
-          (weather.includes('Froid') || weather.includes('Frais')) ? pick('Manteaux & Vestes') : null,
-          pick('Chaussures'),
-          pick('Bijoux'),
-          pick('Sacs & Accessoires')
-        ].filter(Boolean);
-
-        return {
-          title: `Look ${occasion} — ${selectedAesthetics[0] || 'Minimaliste'}`,
-          occasion,
-          weather,
-          itemIds: chosen.map(i => i.id),
-          vibe: "Mode hors-ligne (sans clé IA) : sélection équilibrée issue de ton dressing.",
-          tips: "Ajoute ta clé gratuite Google Gemini dans Réglages (icône engrenage en haut) pour activer le vrai Styliste IA inspiré de tes icônes et des tendances 2026.",
-          angleNotes: {
-            front: "Vérifie l'équilibre entre le volume du haut et du bas.",
-            side: "Regarde la ligne de la veste et le tombé du pantalon sur la chaussure.",
-            back: "Assure-toi que les longueurs des couches restent harmonieuses dans le dos."
-          },
-          isOffline: true
-        };
+      const openLatestLooks = (name, platform = 'pinterest') => {
+        const q = encodeURIComponent(`${name} street style outfit 2026`);
+        const url = platform === 'pinterest'
+          ? `https://www.pinterest.com/search/pins/?q=${q}`
+          : `https://www.google.com/search?tbm=isch&q=${q}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
       };
 
       const handleGenerate = async () => {
-        if (wardrobe.length < 2) {
-          showToast("Ajoute au moins 2 pièces dans ton dressing", "error");
-          return;
-        }
+        if (wardrobe.length < 2) { showToast("Ajoute au moins 2 pièces dans ton dressing", "error"); return; }
         if (!apiKey) {
-          setGeneratedLook(generateLocalFallback());
-          showToast("Tenue générée en mode local (ajoute ta clé IA pour le mode complet)");
+          const pick = (cat) => { const l = wardrobe.filter(i => i.category === cat); return l.length ? l[Math.floor(Math.random() * l.length)] : null; };
+          const chosen = [pick('Hauts'), pick('Bas'), pick('Manteaux & Vestes'), pick('Chaussures'), pick('Bijoux'), pick('Sacs & Accessoires')].filter(Boolean);
+          setGeneratedLook({
+            title: `Look ${occasion} — ${selectedTrends[0] || 'Studio'}`,
+            occasion, weather, itemIds: chosen.map(i => i.id),
+            vibe: "Mode hors-ligne (sans clé API) : sélection rapide issue de ton dressing.",
+            tips: "Ajoute ta clé Gemini gratuite dans Réglages (⚙) pour que le Styliste IA utilise tes personnalités et les tendances 2026.",
+            angleNotes: { front: "Équilibre haut/bas.", side: "Tombé de la veste et du pantalon.", back: "Harmonie des longueurs." },
+            isOffline: true
+          });
           return;
         }
 
         setLoading(true);
         try {
-          const activeIcons = styleIcons.filter(i => i.active).map(i => `${i.name} (${i.note})`).join(', ');
-          const catalog = wardrobe.map(i => ({
-            id: i.id, name: i.name, brand: i.brand, category: i.category, color: i.color, material: i.material, seasons: i.seasons
-          }));
+          const activeIcons = styleIcons.filter(i => i.active).map(i => `${i.name} (${i.note})`).join(' ; ');
+          const catalog = wardrobe.map(i => ({ id: i.id, name: i.name, brand: i.brand, category: i.category, color: i.color, material: i.material, seasons: i.seasons }));
+          const prompt = `Tu es le styliste personnel de l'app Rak (sombre, minimaliste, éditorial, unisexe).
+Compose UNE tenue complète avec UNIQUEMENT des pièces de ce dressing : ${JSON.stringify(catalog)}
+Contexte :
+- Occasion : ${occasion}
+- Météo : ${weather}
+- Inspirations actives : ${activeIcons || 'Aucune'}
+- Tendances cochées : ${selectedTrends.join(', ')}
+- Suivre les tendances 2026 : ${followTrends ? 'Oui' : 'Non'}
 
-          const prompt = `Tu es le styliste personnel de l'app Cloz (direction artistique sombre, minimaliste, moderne et unisexe).
-Compose UNE tenue complète et pointue en utilisant UNIQUEMENT des pièces du dressing ci-dessous.
-Contexte:
-- Occasion: ${occasion}
-- Météo: ${weather}
-- Inspirations choisies: ${activeIcons || 'Aucune spécifique'}
-- Esthétiques: ${selectedAesthetics.join(', ') || 'Minimaliste'}
-- Suivre les tendances actuelles: ${followTrends ? 'Oui' : 'Non'}
-
-Dressing disponible (JSON):
-${JSON.stringify(catalog)}
-
-Renvoie STRICTEMENT un JSON valide avec cette structure:
+Renvoie STRICTEMENT un JSON :
 {
-  "title": "Titre éditorial court de la tenue",
-  "itemIds": ["liste des id exacts choisis dans le dressing"],
-  "vibe": "2 phrases expliquant pourquoi cette tenue fonctionne et le clin d'œil aux inspirations/tendances",
-  "tips": "Conseil concret de porté (layering, manches retroussées, rentré/sorti, bijoux)",
-  "angleNotes": {
-    "front": "Ce qui marche de face",
-    "side": "Ce qui marche de profil (proportions)",
-    "back": "Ce qui marche de dos"
-  }
+  "title": "Titre éditorial court",
+  "itemIds": ["liste des id choisis"],
+  "vibe": "2 phrases expliquant le lien concret avec les personnalités cochées et les tendances",
+  "tips": "Conseil concret de porté (layering, accessoires, proportions)",
+  "angleNotes": { "front": "Face", "side": "Profil", "back": "Dos" }
 }`;
           const raw = await callGeminiAPI({ apiKey, model: aiModel, prompt, expectJson: true });
-          const parsed = JSON.parse(raw);
-          setGeneratedLook({
-            ...parsed,
-            occasion,
-            weather,
-            isOffline: false
-          });
+          setGeneratedLook({ ...JSON.parse(raw), occasion, weather, isOffline: false });
         } catch (err) {
           showToast(err.message || "Erreur IA", "error");
         } finally {
@@ -1337,448 +1760,197 @@ Renvoie STRICTEMENT un JSON valide avec cette structure:
 
       const lookItems = useMemo(() => {
         if (!generatedLook) return [];
-        return (generatedLook.itemIds || [])
-          .map(id => wardrobe.find(w => w.id === id))
-          .filter(Boolean);
+        return (generatedLook.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean);
       }, [generatedLook, wardrobe]);
 
       return (
         <div className="space-y-4">
+          {/* Sub-Tab Switcher: Composer / Mes Looks */}
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-semibold tracking-tight">Styliste IA</h1>
-              <p className="text-xs text-[#8E9B93]">Tes pièces + tes inspirations + les trends</p>
+            <div className="flex bg-surface border border-borderline rounded-full p-1 text-xs">
+              <button onClick={() => setSubTab('composer')} className={`px-3.5 py-1.5 rounded-full font-medium transition ${subTab === 'composer' ? 'bg-forest text-white' : 'text-[#8E9B93]'}`}>
+                Styliste IA
+              </button>
+              <button onClick={() => setSubTab('saved')} className={`px-3.5 py-1.5 rounded-full font-medium transition ${subTab === 'saved' ? 'bg-forest text-white' : 'text-[#8E9B93]'}`}>
+                Mes Looks ({savedLooks.length})
+              </button>
             </div>
             {!apiKey && (
-              <button
-                onClick={onOpenSettings}
-                className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"
-              >
+              <button onClick={onOpenSettings} className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 + Clé IA
               </button>
             )}
           </div>
 
-          {/* Style Icons */}
-          <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold">Icônes d’inspiration</span>
-              <button
-                onClick={() => setShowAddIcon(!showAddIcon)}
-                className="text-[11px] text-forest-glow font-medium"
-              >
-                {showAddIcon ? 'Fermer' : '+ Ajouter'}
-              </button>
-            </div>
-
-            {showAddIcon && (
-              <form onSubmit={addStyleIcon} className="space-y-2 bg-card p-2.5 rounded-xl border border-borderline">
-                <input
-                  type="text"
-                  value={newIconName}
-                  onChange={(e) => setNewIconName(e.target.value)}
-                  placeholder="Nom de la personnalité..."
-                  className="w-full bg-surface border border-borderline rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-forest-light"
-                />
-                <input
-                  type="text"
-                  value={newIconNote}
-                  onChange={(e) => setNewIconNote(e.target.value)}
-                  placeholder="Ce qui te plaît dans son style..."
-                  className="w-full bg-surface border border-borderline rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-forest-light"
-                />
-                <button type="submit" className="w-full py-1.5 rounded-lg bg-forest text-white text-xs font-semibold">
-                  Ajouter l’icône
-                </button>
-              </form>
-            )}
-
-            <div className="flex flex-wrap gap-1.5">
-              {styleIcons.map(ic => (
-                <button
-                  key={ic.id}
-                  onClick={() => toggleIcon(ic.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs border transition ${
-                    ic.active
-                      ? 'bg-forest border-forest-light text-white font-medium'
-                      : 'bg-card border-borderline text-[#8E9B93]'
-                  }`}
-                >
-                  {ic.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Aesthetic Tags */}
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-            {AESTHETIC_TAGS.map(tag => {
-              const active = selectedAesthetics.includes(tag);
-              return (
-                <button
-                  key={tag}
-                  onClick={() => toggleAesthetic(tag)}
-                  className={`whitespace-nowrap px-3 py-1 rounded-full text-[11px] border transition ${
-                    active ? 'bg-white text-obsidian border-white font-medium' : 'bg-surface text-[#8E9B93] border-borderline'
-                  }`}
-                >
-                  {tag}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Context Selectors */}
-          <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-3">
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Occasion</label>
-                <select
-                  value={occasion}
-                  onChange={(e) => setOccasion(e.target.value)}
-                  className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
-                >
-                  {['Quotidien', 'Travail / Client', 'Soirée / Dîner', 'Week-end Chill', 'Événement / Shoot'].map(o => (
-                    <option key={o} value={o}>{o}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Météo</label>
-                <select
-                  value={weather}
-                  onChange={(e) => setWeather(e.target.value)}
-                  className="w-full bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
-                >
-                  {['Froid / Pluie', 'Frais / Nuageux', 'Doux / Ensoleillé', 'Chaud / Été'].map(w => (
-                    <option key={w} value={w}>{w}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <label className="flex items-center justify-between cursor-pointer pt-1">
-              <span className="text-xs text-[#C8D3CD]">Intégrer les tendances du moment</span>
-              <input
-                type="checkbox"
-                checked={followTrends}
-                onChange={(e) => setFollowTrends(e.target.checked)}
-                className="accent-forest-light w-4 h-4"
-              />
-            </label>
-
-            <button
-              onClick={handleGenerate}
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-forest hover:bg-forest-mid text-white font-semibold text-sm border border-forest-light/50 flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50"
-            >
-              <Icon name="sparkles" className="w-4 h-4 text-forest-glow" />
-              {loading ? 'Composition en cours...' : 'Composer ma tenue'}
-            </button>
-          </div>
-
-          {/* Generated Result */}
-          {generatedLook && (
-            <div className="bg-card border border-forest-light/40 rounded-3xl p-4 space-y-3.5">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="text-[10px] uppercase tracking-widest text-forest-glow font-semibold">
-                    {generatedLook.occasion} · {generatedLook.weather}
-                  </span>
-                  <h3 className="text-base font-semibold text-white mt-0.5">{generatedLook.title}</h3>
-                </div>
-                {generatedLook.isOffline && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface text-[#8E9B93] border border-borderline">
-                    Local
-                  </span>
-                )}
-              </div>
-
-              {/* Pieces Strip */}
-              <div className="grid grid-cols-3 gap-2">
-                {lookItems.map(item => (
-                  <div key={item.id} className="bg-surface border border-borderline rounded-xl overflow-hidden">
-                    <div className="aspect-square bg-obsidian">
-                      {item.frontImg && <img src={item.frontImg} alt={item.name} className="w-full h-full object-cover" />}
-                    </div>
-                    <div className="p-1.5">
-                      <p className="text-[10px] text-forest-glow font-semibold truncate">{item.brand || item.category}</p>
-                      <p className="text-[10px] text-white truncate">{item.name}</p>
-                    </div>
+          {subTab === 'composer' ? (
+            <>
+              {/* Smart Personalities with Autocomplete + Latest Looks */}
+              <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-3">
+                <span className="text-xs font-semibold block">Personnalités d’inspiration</span>
+                <div className="relative">
+                  <div className="flex gap-1.5">
+                    <input
+                      type="text"
+                      value={searchIcon}
+                      onChange={(e) => setSearchIcon(e.target.value)}
+                      placeholder="Tape un nom (Bella, Hailey, Jacob...)"
+                      className="flex-1 bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white placeholder-[#6D7A72] focus:outline-none focus:border-forest-light"
+                    />
+                    <button
+                      onClick={() => addIcon(searchIcon)}
+                      disabled={!searchIcon.trim() || loadingAdn}
+                      className="px-3 rounded-xl bg-forest text-white text-xs font-semibold disabled:opacity-40"
+                    >
+                      {loadingAdn ? '...' : '+'}
+                    </button>
                   </div>
-                ))}
-              </div>
 
-              <div className="space-y-2 text-xs text-[#D6E0DA] leading-relaxed">
-                <p>{generatedLook.vibe}</p>
-                <div className="bg-surface border border-borderline rounded-xl p-3">
-                  <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold block mb-1">Conseil porté</span>
-                  <p className="text-xs text-[#C8D3CD]">{generatedLook.tips}</p>
+                  {/* Autocomplete Dropdown */}
+                  {suggestions.length > 0 && (
+                    <div className="mt-1.5 bg-card border border-forest-light/40 rounded-xl overflow-hidden divide-y divide-borderline">
+                      {suggestions.map(s => (
+                        <button
+                          key={s.name}
+                          onClick={() => addIcon(s.name, s.note)}
+                          className="w-full text-left px-3 py-2 hover:bg-forest/25 transition"
+                        >
+                          <p className="text-xs font-semibold text-white">{s.name}</p>
+                          <p className="text-[10px] text-[#8E9B93] line-clamp-1">{s.note}</p>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                <button
-                  onClick={() => onPreview360(generatedLook)}
-                  className="py-2.5 rounded-xl bg-surface border border-borderline hover:border-forest-light text-xs font-semibold text-white flex items-center justify-center gap-1.5"
-                >
-                  <Icon name="eye" className="w-4 h-4 text-forest-glow" />
-                  Aperçu 360°
-                </button>
-                <button
-                  onClick={() => onSaveLook(generatedLook)}
-                  className="py-2.5 rounded-xl bg-white text-obsidian text-xs font-semibold flex items-center justify-center gap-1.5"
-                >
-                  <Icon name="bookmark" className="w-4 h-4" />
-                  Sauvegarder
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    /* ==================== 360° LOOK PREVIEW MODAL ==================== */
-    function Look360PreviewModal({ look, wardrobe, myPhotos, onClose }) {
-      const [angleIdx, setAngleIdx] = useState(0);
-      const currentAngle = ANGLES_360[angleIdx];
-      const img = myPhotos[currentAngle.key];
-      const items = (look.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean);
-
-      const angleNote = angleIdx === 0
-        ? look.angleNotes?.front
-        : angleIdx === 2
-        ? look.angleNotes?.back
-        : look.angleNotes?.side;
-
-      return (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center">
-          <div className="bg-surface border-t sm:border border-borderline w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-semibold text-white">Aperçu 360° — {look.title}</h2>
-                <p className="text-[11px] text-[#8E9B93]">Fais tourner ta silhouette avec le curseur</p>
-              </div>
-              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93]">
-                <Icon name="x" className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Silhouette + Garments Split */}
-            <div className="grid grid-cols-12 gap-3 items-stretch">
-              <div className="col-span-7 relative aspect-[3/4] bg-card rounded-2xl overflow-hidden border border-borderline flex items-center justify-center">
-                {img ? (
-                  <img src={img} alt={currentAngle.label} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="text-center p-4">
-                    <Icon name="user360" className="w-8 h-8 text-[#58655E] mx-auto mb-1" />
-                    <p className="text-[11px] text-[#8E9B93]">Ajoute ta photo "{currentAngle.label}" dans Moi 360°</p>
-                  </div>
-                )}
-                <span className="absolute top-2 left-2 bg-obsidian/80 text-[10px] px-2 py-0.5 rounded-full border border-white/10">
-                  {currentAngle.label} ({currentAngle.deg})
-                </span>
-              </div>
-
-              <div className="col-span-5 flex flex-col gap-2 overflow-y-auto max-h-[280px] no-scrollbar">
-                {items.map(it => {
-                  const showBack = angleIdx === 2 && it.backImg;
-                  return (
-                    <div key={it.id} className="bg-card border border-borderline rounded-xl p-1.5 flex items-center gap-2">
-                      <img
-                        src={showBack ? it.backImg : it.frontImg}
-                        alt={it.name}
-                        className="w-10 h-12 rounded-lg object-cover bg-obsidian shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-[9px] text-forest-glow font-semibold truncate">{it.brand || it.category}</p>
-                        <p className="text-[10px] text-white truncate">{it.name}</p>
+                {/* Active / Saved Personalities List */}
+                <div className="space-y-2">
+                  {styleIcons.map(ic => (
+                    <div
+                      key={ic.id}
+                      onClick={() => setStyleIcons(prev => prev.map(x => x.id === ic.id ? { ...x, active: !x.active } : x))}
+                      className={`p-2.5 rounded-xl border cursor-pointer transition ${
+                        ic.active ? 'bg-forest/25 border-forest-light/60' : 'bg-card border-borderline opacity-75'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`w-2 h-2 rounded-full shrink-0 ${ic.active ? 'bg-forest-glow' : 'bg-[#434F48]'}`} />
+                          <span className="text-xs font-semibold text-white truncate">{ic.name}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={(e) => { e.stopPropagation(); openLatestLooks(ic.name, 'pinterest'); }}
+                            className="text-[10px] px-2 py-0.5 rounded-full bg-obsidian/80 text-forest-glow border border-forest-light/30 flex items-center gap-1"
+                            title="Voir ses derniers looks sur Pinterest"
+                          >
+                            Looks <Icon name="link" className="w-2.5 h-2.5" />
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); setStyleIcons(prev => prev.filter(x => x.id !== ic.id)); }}
+                            className="text-[#6D7A72] hover:text-red-400 p-0.5"
+                          >
+                            <Icon name="x" className="w-3 h-3" />
+                          </button>
+                        </div>
                       </div>
+                      {ic.note && <p className="text-[10px] text-[#9BA8A0] mt-1 pl-4 line-clamp-2">{ic.note}</p>}
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Slider */}
-            <div className="space-y-2">
-              <input
-                type="range"
-                min="0"
-                max="3"
-                step="1"
-                value={angleIdx}
-                onChange={(e) => setAngleIdx(Number(e.target.value))}
-                className="w-full cloz-slider"
-              />
-              <div className="flex justify-between text-[10px] text-[#8E9B93]">
-                <span>Face 0°</span>
-                <span>Profil D</span>
-                <span>Dos 180°</span>
-                <span>Profil G</span>
-              </div>
-            </div>
-
-            {angleNote && (
-              <div className="bg-card border border-borderline rounded-xl p-3">
-                <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold block mb-1">
-                  Analyse — {currentAngle.label}
-                </span>
-                <p className="text-xs text-[#D6E0DA]">{angleNote}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      );
-    }
-
-    /* ==================== TAB 4: SAISONS ==================== */
-    function SaisonsTab({ wardrobe, apiKey, aiModel, onOpenSettings, showToast }) {
-      const [selectedSeason, setSelectedSeason] = useState('Hiver');
-      const [auditResult, setAuditResult] = useState('');
-      const [loading, setLoading] = useState(false);
-
-      const guide = SEASON_GUIDES.find(g => g.id === selectedSeason);
-
-      const runSeasonAudit = async () => {
-        if (!apiKey) {
-          showToast("Ajoute ta clé Gemini gratuite dans Réglages", "error");
-          onOpenSettings();
-          return;
-        }
-        setLoading(true);
-        setAuditResult('');
-        try {
-          const summary = wardrobe.map(i => `${i.name} (${i.brand || 'sans marque'}, ${i.category}, ${i.color}, ${i.material})`).join('\n');
-          const prompt = `Tu es le styliste de l'app Cloz (unisexe, moderne, minimaliste).
-Voici le dressing actuel de l'utilisateur :
-${summary}
-
-Fais un bilan court et ultra-concret pour la saison : ${selectedSeason}.
-Structure en 3 points concis avec puces :
-1. Points forts de ton dressing pour ${selectedSeason}
-2. 2 idées de layering / combinaisons précises avec ces pièces
-3. 2 pièces clés manquantes pour compléter ta garde-robe de ${selectedSeason}`;
-          const text = await callGeminiAPI({ apiKey, model: aiModel, prompt, expectJson: false });
-          setAuditResult(text);
-        } catch (err) {
-          showToast(err.message || "Erreur IA", "error");
-        } finally {
-          setLoading(false);
-        }
-      };
-
-      return (
-        <div className="space-y-4">
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight">Guide des Saisons</h1>
-            <p className="text-xs text-[#8E9B93]">Maîtrise le layering, les matières et les proportions</p>
-          </div>
-
-          <div className="grid grid-cols-4 gap-1.5">
-            {SEASONS_LIST.map(s => (
-              <button
-                key={s}
-                onClick={() => { setSelectedSeason(s); setAuditResult(''); }}
-                className={`py-2 rounded-xl text-xs font-medium border transition ${
-                  selectedSeason === s
-                    ? 'bg-forest border-forest-light text-white'
-                    : 'bg-surface border-borderline text-[#8E9B93]'
-                }`}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-
-          <div className="bg-card border border-borderline rounded-3xl p-4 space-y-3.5">
-            <div>
-              <h2 className="text-base font-semibold text-white">{guide.title}</h2>
-              <p className="text-xs text-forest-glow mt-0.5">{guide.subtitle}</p>
-            </div>
-
-            <div className="space-y-2.5">
-              {guide.rules.map((r, idx) => (
-                <div key={idx} className="bg-surface border border-borderline rounded-2xl p-3.5">
-                  <p className="text-xs font-semibold text-white mb-1">{r.title}</p>
-                  <p className="text-xs text-[#A4B0A9] leading-relaxed">{r.text}</p>
+                  ))}
                 </div>
-              ))}
-            </div>
-
-            <button
-              onClick={runSeasonAudit}
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-forest hover:bg-forest-mid text-white text-xs font-semibold border border-forest-light/40 flex items-center justify-center gap-2 transition disabled:opacity-50"
-            >
-              <Icon name="sparkles" className="w-4 h-4 text-forest-glow" />
-              {loading ? 'Analyse de ton dressing...' : `Conseil IA sur mon dressing (${selectedSeason})`}
-            </button>
-
-            {auditResult && (
-              <div className="bg-obsidian border border-forest-light/40 rounded-2xl p-3.5 text-xs text-[#D6E0DA] whitespace-pre-line leading-relaxed">
-                {auditResult}
               </div>
-            )}
-          </div>
-        </div>
-      );
-    }
 
-    /* ==================== TAB 5: MES LOOKS ==================== */
-    function LooksTab({ savedLooks, wardrobe, onDeleteLook, onPreview360 }) {
-      return (
-        <div className="space-y-4">
-          <div>
-            <h1 className="text-lg font-semibold tracking-tight">Mes Looks</h1>
-            <p className="text-xs text-[#8E9B93]">{savedLooks.length} tenue{savedLooks.length > 1 ? 's' : ''} sauvegardée{savedLooks.length > 1 ? 's' : ''}</p>
-          </div>
+              {/* Context & Generate */}
+              <div className="bg-surface border border-borderline rounded-2xl p-3.5 space-y-3">
+                <div className="grid grid-cols-2 gap-2.5">
+                  <select value={occasion} onChange={e => setOccasion(e.target.value)} className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white">
+                    {['Quotidien', 'Travail / Client', 'Soirée / Dîner', 'Week-end Chill', 'Événement / Shoot'].map(o => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                  <select value={weather} onChange={e => setWeather(e.target.value)} className="bg-card border border-borderline rounded-xl px-3 py-2 text-xs text-white">
+                    {['Froid / Pluie', 'Frais / Nuageux', 'Doux / Ensoleillé', 'Chaud / Été'].map(w => <option key={w} value={w}>{w}</option>)}
+                  </select>
+                </div>
+                <label className="flex items-center justify-between text-xs text-[#C8D3CD]">
+                  <span>Suivre les tendances 2026</span>
+                  <input type="checkbox" checked={followTrends} onChange={e => setFollowTrends(e.target.checked)} className="accent-forest-light w-4 h-4" />
+                </label>
+                <button
+                  onClick={handleGenerate}
+                  disabled={loading}
+                  className="w-full py-3 rounded-xl bg-forest hover:bg-forest-mid text-white font-semibold text-sm border border-forest-light/50 flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <Icon name="sparkles" className="w-4 h-4 text-forest-glow" />
+                  {loading ? 'Composition...' : 'Composer ma tenue'}
+                </button>
+              </div>
 
-          {savedLooks.length === 0 ? (
-            <div className="bg-surface border border-dashed border-borderline rounded-2xl p-8 text-center">
-              <Icon name="bookmark" className="w-7 h-7 text-[#58655E] mx-auto mb-2" />
-              <p className="text-sm text-[#A4B0A9]">Aucun look sauvegardé pour l’instant.</p>
-              <p className="text-xs text-[#6D7A72] mt-1">Génère une tenue dans l’onglet Styliste puis clique sur Sauvegarder.</p>
-            </div>
+              {/* Generated Look Card with Studio White Strip */}
+              {generatedLook && (
+                <div className="bg-card border border-forest-light/40 rounded-3xl p-4 space-y-3.5">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-widest text-forest-glow font-semibold">
+                      {generatedLook.occasion} · {generatedLook.weather}
+                    </span>
+                    <h3 className="text-base font-semibold text-white mt-0.5">{generatedLook.title}</h3>
+                  </div>
+
+                  {/* Studio White Cut-out Presentation */}
+                  <div className="grid grid-cols-3 gap-2 bg-studio p-3 rounded-2xl">
+                    {lookItems.map(item => (
+                      <div key={item.id} className="text-center">
+                        <div className="aspect-square flex items-center justify-center p-1">
+                          {item.frontImg && <img src={item.frontImg} alt={item.name} className={`w-full h-full ${item.isCutout ? 'object-contain cutout-shadow' : 'object-cover rounded-lg'}`} />}
+                        </div>
+                        <p className="text-[9px] text-forest font-bold truncate mt-1">{item.brand || item.category}</p>
+                        <p className="text-[9px] text-neutral-800 truncate">{item.name}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-xs text-[#D6E0DA] leading-relaxed">{generatedLook.vibe}</p>
+                  <div className="bg-surface border border-borderline rounded-xl p-3">
+                    <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold block mb-1">Conseil porté</span>
+                    <p className="text-xs text-[#C8D3CD]">{generatedLook.tips}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <button onClick={() => onPreview360(generatedLook)} className="py-2.5 rounded-xl bg-surface border border-borderline text-xs font-semibold text-white flex items-center justify-center gap-1.5">
+                      <Icon name="eye" className="w-4 h-4 text-forest-glow" /> Aperçu 360°
+                    </button>
+                    <button onClick={() => onSaveLook(generatedLook)} className="py-2.5 rounded-xl bg-white text-obsidian text-xs font-semibold flex items-center justify-center gap-1.5">
+                      <Icon name="bookmark" className="w-4 h-4" /> Sauvegarder
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
           ) : (
+            /* SAVED LOOKS LIST */
             <div className="space-y-3">
-              {savedLooks.map(look => {
+              {savedLooks.length === 0 ? (
+                <div className="bg-surface border border-dashed border-borderline rounded-2xl p-8 text-center">
+                  <p className="text-sm text-[#A4B0A9]">Aucun look sauvegardé.</p>
+                </div>
+              ) : savedLooks.map(look => {
                 const items = (look.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean);
                 return (
                   <div key={look.id} className="bg-card border border-borderline rounded-2xl p-4 space-y-3">
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start justify-between">
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold">
-                          {look.occasion} · {look.date}
-                        </span>
+                        <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold">{look.occasion} · {look.date}</span>
                         <h3 className="text-sm font-semibold text-white">{look.title}</h3>
                       </div>
-                      <button
-                        onClick={() => onDeleteLook(look.id)}
-                        className="text-[#6D7A72] hover:text-red-400 p-1"
-                      >
-                        <Icon name="trash" className="w-4 h-4" />
-                      </button>
+                      <button onClick={() => onDeleteLook(look.id)} className="text-[#6D7A72] hover:text-red-400 p-1"><Icon name="trash" className="w-4 h-4" /></button>
                     </div>
-
-                    <div className="flex gap-2 overflow-x-auto no-scrollbar">
+                    <div className="flex gap-2 overflow-x-auto no-scrollbar bg-studio p-2.5 rounded-xl">
                       {items.map(it => (
-                        <div key={it.id} className="w-16 shrink-0">
-                          <img src={it.frontImg} alt={it.name} className="w-16 h-20 rounded-xl object-cover bg-surface border border-borderline" />
-                          <p className="text-[10px] text-[#A4B0A9] truncate mt-1">{it.name}</p>
+                        <div key={it.id} className="w-16 shrink-0 text-center">
+                          <img src={it.frontImg} alt={it.name} className="w-16 h-16 object-contain cutout-shadow" />
+                          <p className="text-[9px] text-neutral-800 truncate mt-1">{it.name}</p>
                         </div>
                       ))}
                     </div>
-
-                    <p className="text-xs text-[#C8D3CD] leading-relaxed">{look.tips}</p>
-
-                    <button
-                      onClick={() => onPreview360(look)}
-                      className="w-full py-2 rounded-xl bg-surface border border-borderline hover:border-forest-light text-xs font-medium text-white flex items-center justify-center gap-1.5"
-                    >
-                      <Icon name="eye" className="w-3.5 h-3.5 text-forest-glow" />
-                      Voir en Aperçu 360°
+                    <button onClick={() => onPreview360(look)} className="w-full py-2 rounded-xl bg-surface border border-borderline text-xs font-medium text-white flex items-center justify-center gap-1.5">
+                      <Icon name="eye" className="w-3.5 h-3.5 text-forest-glow" /> Voir en Aperçu 360°
                     </button>
                   </div>
                 );
@@ -1789,43 +1961,151 @@ Structure en 3 points concis avec puces :
       );
     }
 
-    /* ==================== SETTINGS MODAL (API KEY + BACKUP) ==================== */
-    function SettingsModal({
-      apiKey, setApiKey, aiModel, setAiModel, onClose, showToast, onResetDemo, onImportBackup, exportData
-    }) {
+    /* ==================== 360° LOOK PREVIEW MODAL (STUDIO WHITE) ==================== */
+    function Look360PreviewModal({ look, wardrobe, myPhotos, onClose }) {
+      const [angleIdx, setAngleIdx] = useState(0);
+      const currentAngle = ANGLES_360[angleIdx];
+      const img = myPhotos[currentAngle.key];
+      const items = (look.itemIds || []).map(id => wardrobe.find(w => w.id === id)).filter(Boolean);
+      const angleNote = angleIdx === 0 ? look.angleNotes?.front : angleIdx === 2 ? look.angleNotes?.back : look.angleNotes?.side;
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center">
+          <div className="bg-surface border-t sm:border border-borderline w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-sm font-semibold text-white">Aperçu 360° — {look.title}</h2>
+                <p className="text-[11px] text-[#8E9B93]">Fond blanc studio · Fais tourner la silhouette</p>
+              </div>
+              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93]"><Icon name="x" className="w-4 h-4" /></button>
+            </div>
+
+            <div className="grid grid-cols-12 gap-3 items-stretch">
+              <div className="col-span-7 relative aspect-[3/4] bg-studio rounded-2xl overflow-hidden flex items-center justify-center">
+                {img ? (
+                  <img src={img} alt={currentAngle.label} className="w-full h-full object-contain" />
+                ) : (
+                  <p className="text-[11px] text-neutral-500 text-center p-4">Ajoute ta photo "{currentAngle.label}" dans Moi 360°</p>
+                )}
+                <span className="absolute top-2 left-2 bg-obsidian/85 text-white text-[10px] px-2 py-0.5 rounded-full">
+                  {currentAngle.label} ({currentAngle.deg})
+                </span>
+              </div>
+              <div className="col-span-5 flex flex-col gap-2 overflow-y-auto max-h-[280px] no-scrollbar">
+                {items.map(it => {
+                  const showBack = angleIdx === 2 && it.backImg;
+                  return (
+                    <div key={it.id} className="bg-studio rounded-xl p-1.5 flex items-center gap-2">
+                      <img src={showBack ? it.backImg : it.frontImg} alt={it.name} className="w-10 h-12 object-contain cutout-shadow shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-[9px] text-forest font-bold truncate">{it.brand || it.category}</p>
+                        <p className="text-[10px] text-neutral-900 truncate">{it.name}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <input type="range" min="0" max="3" step="1" value={angleIdx} onChange={e => setAngleIdx(Number(e.target.value))} className="w-full rak-slider" />
+              <div className="flex justify-between text-[10px] text-[#8E9B93]">
+                <span>Face 0°</span><span>Profil D</span><span>Dos 180°</span><span>Profil G</span>
+              </div>
+            </div>
+
+            {angleNote && (
+              <div className="bg-card border border-borderline rounded-xl p-3">
+                <span className="text-[10px] uppercase tracking-wider text-forest-glow font-semibold block mb-1">Analyse — {currentAngle.label}</span>
+                <p className="text-xs text-[#D6E0DA]">{angleNote}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* ==================== TAB 5: SAISONS ==================== */
+    function SaisonsTab({ wardrobe, apiKey, aiModel, onOpenSettings, showToast }) {
+      const [selectedSeason, setSelectedSeason] = useState('Hiver');
+      const [auditResult, setAuditResult] = useState('');
+      const [loading, setLoading] = useState(false);
+      const guide = SEASON_GUIDES.find(g => g.id === selectedSeason);
+
+      const runSeasonAudit = async () => {
+        if (!apiKey) { showToast("Ajoute ta clé Gemini gratuite dans Réglages", "error"); onOpenSettings(); return; }
+        setLoading(true); setAuditResult('');
+        try {
+          const summary = wardrobe.map(i => `${i.name} (${i.brand || 'sans marque'}, ${i.category}, ${i.color}, ${i.material})`).join('\n');
+          const prompt = `Tu es le styliste de Rak. Dressing actuel :\n${summary}\nBilan concis pour ${selectedSeason} en 3 points :\n1. Points forts\n2. 2 combos layering précis avec ces pièces\n3. 2 pièces manquantes clés.`;
+          setAuditResult(await callGeminiAPI({ apiKey, model: aiModel, prompt }));
+        } catch (err) { showToast(err.message || "Erreur IA", "error"); }
+        finally { setLoading(false); }
+      };
+
+      return (
+        <div className="space-y-4">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight">Guide des Saisons</h1>
+            <p className="text-xs text-[#8E9B93]">Layering, matières & proportions</p>
+          </div>
+          <div className="grid grid-cols-4 gap-1.5">
+            {SEASONS_LIST.map(s => (
+              <button key={s} onClick={() => { setSelectedSeason(s); setAuditResult(''); }} className={`py-2 rounded-xl text-xs font-medium border ${selectedSeason === s ? 'bg-forest border-forest-light text-white' : 'bg-surface border-borderline text-[#8E9B93]'}`}>
+                {s}
+              </button>
+            ))}
+          </div>
+          <div className="bg-card border border-borderline rounded-3xl p-4 space-y-3.5">
+            <div>
+              <h2 className="text-base font-semibold text-white">{guide.title}</h2>
+              <p className="text-xs text-forest-glow mt-0.5">{guide.subtitle}</p>
+            </div>
+            <div className="space-y-2.5">
+              {guide.rules.map((r, i) => (
+                <div key={i} className="bg-surface border border-borderline rounded-2xl p-3.5">
+                  <p className="text-xs font-semibold text-white mb-1">{r.title}</p>
+                  <p className="text-xs text-[#A4B0A9] leading-relaxed">{r.text}</p>
+                </div>
+              ))}
+            </div>
+            <button onClick={runSeasonAudit} disabled={loading} className="w-full py-3 rounded-xl bg-forest text-white text-xs font-semibold border border-forest-light/40 flex items-center justify-center gap-2 disabled:opacity-50">
+              <Icon name="sparkles" className="w-4 h-4 text-forest-glow" />
+              {loading ? 'Analyse...' : `Conseil IA sur mon dressing (${selectedSeason})`}
+            </button>
+            {auditResult && (
+              <div className="bg-obsidian border border-forest-light/40 rounded-2xl p-3.5 text-xs text-[#D6E0DA] whitespace-pre-line leading-relaxed">
+                {auditResult}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* ==================== SETTINGS MODAL ==================== */
+    function SettingsModal({ apiKey, setApiKey, aiModel, setAiModel, onClose, showToast, onResetDemo, onImportBackup, exportData }) {
       const [localKey, setLocalKey] = useState(apiKey);
       const [showKey, setShowKey] = useState(false);
       const [testing, setTesting] = useState(false);
 
-      const handleSaveKey = () => {
-        setApiKey(localKey.trim());
-        showToast(localKey.trim() ? "Clé IA enregistrée en local sur ton appareil" : "Clé IA effacée");
-      };
-
       const handleTestKey = async () => {
-        if (!localKey.trim()) {
-          showToast("Colle d'abord ta clé API Gemini", "error");
-          return;
-        }
+        if (!localKey.trim()) return showToast("Colle ta clé Gemini", "error");
         setTesting(true);
         try {
-          await callGeminiAPI({ apiKey: localKey.trim(), model: aiModel, prompt: "Réponds uniquement OK." });
+          await callGeminiAPI({ apiKey: localKey.trim(), model: aiModel, prompt: "Réponds OK." });
           setApiKey(localKey.trim());
-          showToast("Connexion IA réussie !");
+          showToast("Connexion Gemini réussie !");
         } catch (err) {
           showToast("Échec : " + (err.message || "Clé invalide"), "error");
-        } finally {
-          setTesting(false);
-        }
+        } finally { setTesting(false); }
       };
 
       const handleExport = () => {
         const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `cloz-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
+        a.href = url; a.download = `rak-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
         URL.revokeObjectURL(url);
         showToast("Sauvegarde téléchargée");
       };
@@ -1835,12 +2115,8 @@ Structure en 3 points concis avec puces :
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            onImportBackup(parsed);
-          } catch {
-            showToast("Fichier de sauvegarde invalide", "error");
-          }
+          try { onImportBackup(JSON.parse(ev.target.result)); }
+          catch { showToast("Fichier invalide", "error"); }
         };
         reader.readAsText(file);
       };
@@ -1849,109 +2125,59 @@ Structure en 3 points concis avec puces :
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center">
           <div className="bg-surface border-t sm:border border-borderline w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto p-5 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold">Réglages & Sécurité</h2>
-              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93]">
-                <Icon name="x" className="w-4 h-4" />
-              </button>
+              <h2 className="text-base font-semibold">Réglages Rak.</h2>
+              <button onClick={onClose} className="p-2 rounded-full bg-card text-[#8E9B93]"><Icon name="x" className="w-4 h-4" /></button>
             </div>
 
-            {/* AI Key Section */}
             <div className="bg-card border border-borderline rounded-2xl p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <Icon name="key" className="w-4 h-4 text-forest-glow" />
                 <h3 className="text-xs font-semibold uppercase tracking-wider">Clé API Google Gemini (Gratuite)</h3>
               </div>
-
               <p className="text-xs text-[#9BA8A0] leading-relaxed">
-                Active le Styliste IA, l’auto-remplissage photo et le bilan saisons. Obtiens une clé gratuite sur{' '}
-                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-forest-glow underline">
-                  aistudio.google.com
-                </a>.
+                Débloque le Styliste IA, le mode Copie de Look, les Moodboards proactifs et l’auto-remplissage photo. Crée ta clé gratuite sur{' '}
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="text-forest-glow underline">aistudio.google.com</a>.
               </p>
-
               <div className="relative">
                 <input
-                  type={showKey ? 'text' : 'password'}
-                  value={localKey}
-                  onChange={(e) => setLocalKey(e.target.value)}
-                  placeholder="AIzaSy..."
-                  className="w-full bg-surface border border-borderline rounded-xl pl-3 pr-16 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-forest-light"
+                  type={showKey ? 'text' : 'password'} value={localKey} onChange={e => setLocalKey(e.target.value)}
+                  placeholder="AIzaSy..." className="w-full bg-surface border border-borderline rounded-xl pl-3 pr-16 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-forest-light"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowKey(!showKey)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#8E9B93] hover:text-white"
-                >
+                <button type="button" onClick={() => setShowKey(!showKey)} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#8E9B93]">
                   {showKey ? 'Masquer' : 'Voir'}
                 </button>
               </div>
-
-              <div>
-                <label className="text-[11px] text-[#8E9B93] mb-1 block">Modèle Gemini</label>
-                <select
-                  value={aiModel}
-                  onChange={(e) => setAiModel(e.target.value)}
-                  className="w-full bg-surface border border-borderline rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
-                >
-                  <option value="gemini-2.5-flash">gemini-2.5-flash (Recommandé)</option>
-                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-                </select>
-              </div>
-
+              <select value={aiModel} onChange={e => setAiModel(e.target.value)} className="w-full bg-surface border border-borderline rounded-xl px-3 py-2 text-xs text-white">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Recommandé)</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={handleSaveKey}
-                  className="py-2 rounded-xl bg-white text-obsidian text-xs font-semibold"
-                >
-                  Enregistrer
-                </button>
-                <button
-                  onClick={handleTestKey}
-                  disabled={testing}
-                  className="py-2 rounded-xl bg-forest text-white text-xs font-semibold border border-forest-light/40 disabled:opacity-50"
-                >
-                  {testing ? 'Test...' : 'Tester la clé'}
-                </button>
+                <button onClick={() => { setApiKey(localKey.trim()); showToast("Clé enregistrée en local"); }} className="py-2 rounded-xl bg-white text-obsidian text-xs font-semibold">Enregistrer</button>
+                <button onClick={handleTestKey} disabled={testing} className="py-2 rounded-xl bg-forest text-white text-xs font-semibold border border-forest-light/40 disabled:opacity-50">{testing ? 'Test...' : 'Tester'}</button>
               </div>
-
               <div className="flex items-start gap-2 bg-obsidian/70 rounded-xl p-2.5 border border-borderline">
                 <Icon name="shield" className="w-4 h-4 text-forest-glow shrink-0 mt-0.5" />
                 <p className="text-[11px] text-[#8E9B93] leading-snug">
-                  <strong className="text-white">100 % privé :</strong> Ta clé API et tes photos restent stockées uniquement dans ton téléphone (<code className="text-forest-glow">localStorage</code>) et ne sont jamais envoyées sur GitHub.
+                  <strong className="text-white">100 % privé :</strong> Ta clé et tes photos restent uniquement sur ton téléphone (<code className="text-forest-glow">localStorage</code>).
                 </p>
               </div>
             </div>
 
-            {/* Backup & Storage */}
             <div className="bg-card border border-borderline rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider">Sauvegarde & Mémoire</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider">Sauvegarde</h3>
                 <span className="text-[11px] text-[#8E9B93]">{getStorageSizeKB()} Ko utilisés</span>
               </div>
-
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={handleExport}
-                  className="py-2.5 rounded-xl bg-surface border border-borderline text-xs font-medium text-white flex items-center justify-center gap-1.5"
-                >
-                  <Icon name="download" className="w-3.5 h-3.5 text-forest-glow" />
-                  Exporter (.json)
+                <button onClick={handleExport} className="py-2.5 rounded-xl bg-surface border border-borderline text-xs font-medium text-white flex items-center justify-center gap-1.5">
+                  <Icon name="download" className="w-3.5 h-3.5 text-forest-glow" /> Exporter
                 </button>
                 <label className="py-2.5 rounded-xl bg-surface border border-borderline text-xs font-medium text-white flex items-center justify-center gap-1.5 cursor-pointer">
-                  <Icon name="upload" className="w-3.5 h-3.5 text-forest-glow" />
-                  Importer (.json)
+                  <Icon name="upload" className="w-3.5 h-3.5 text-forest-glow" /> Importer
                   <input type="file" accept="application/json" onChange={handleImport} className="hidden" />
                 </label>
               </div>
-
-              <button
-                onClick={() => {
-                  if (window.confirm("Remettre les 6 pièces de démonstration ? (Cela remplacera ton dressing actuel)")) {
-                    onResetDemo();
-                  }
-                }}
-                className="w-full py-2 text-[11px] text-[#8E9B93] hover:text-white underline underline-offset-4"
-              >
+              <button onClick={() => { if (window.confirm("Restaurer les 6 pièces démo ?")) onResetDemo(); }} className="w-full py-1.5 text-[11px] text-[#8E9B93] underline underline-offset-4">
                 Restaurer les pièces de démo
               </button>
             </div>
@@ -1960,8 +2186,7 @@ Structure en 3 points concis avec puces :
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<ClozApp />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<RakApp />);
   </script>
 </body>
 </html>
